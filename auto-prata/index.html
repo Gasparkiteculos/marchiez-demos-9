@@ -62,6 +62,22 @@ background:radial-gradient(120% 70% at 80% 18%,rgba(211,18,27,.30),transparent 5
 .cc small{font:600 10.5px var(--s);letter-spacing:.18em;text-transform:uppercase;color:var(--mu);margin-top:6px}
 .cc h3{font-size:30px;line-height:1}.cc p{font-size:14px;color:var(--mu);flex:1}
 .cc button{align-self:flex-start;margin-top:8px;background:none;border:0;padding:6px 0;font:600 13.5px var(--s);color:#fff;cursor:pointer;display:inline-flex;gap:8px;align-items:center;border-bottom:1px solid var(--ac)}.cc button:hover{color:var(--ac2)}
+.cc.wp{padding:0}.cc.wp .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000}.cc.wp .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.cc.wp:hover .ph img{transform:scale(1.06)}
+.cc.wp .ph:after{content:"";position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(180deg,transparent,rgba(10,10,11,.85))}
+.cc.wp .bd{padding:6px 22px 20px;display:flex;flex-direction:column;gap:8px;flex:1}.cc.wp small{margin-top:0}
+.cg.three{grid-template-columns:repeat(3,1fr)}@media(max-width:900px){.cg.three{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cg.three{grid-template-columns:1fr}}
+.more{margin-top:34px;padding:24px;border:1px dashed var(--ln);border-radius:16px}.more p{font:600 11px var(--s);letter-spacing:.18em;text-transform:uppercase;color:var(--mu);margin-bottom:14px}.more .chips{margin-top:0}
+/* hero fotos */
+.stack{position:relative;max-width:470px;margin-left:auto;aspect-ratio:4/5}.stack>*{position:absolute;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.stack .a{inset:0 0 14% 16%}.stack .b{left:0;bottom:0;width:52%;aspect-ratio:671/578;border:6px solid #0A0A0B}.stack img{width:100%;height:100%;object-fit:cover}
+.stack .a{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s cubic-bezier(.7,0,.2,1) .3s}.stack .b{opacity:0;transform:translateY(30px);transition:opacity 1s .9s,transform 1s .9s}.ready .stack .a{clip-path:inset(0)}.ready .stack .b{opacity:1;transform:none}
+.stack .lg{position:absolute;right:-10px;bottom:6%;width:46%;z-index:3;filter:drop-shadow(0 0 24px rgba(211,18,27,.55));box-shadow:none;border-radius:0;overflow:visible}
+.stack .cap{position:absolute;left:18%;top:-20px;z-index:3;box-shadow:none;border-radius:999px;overflow:visible;font:600 11px var(--s);letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--ac);padding:8px 14px}
+@media(max-width:900px){.stack{margin:0 auto 10px;max-width:400px;width:88%}}
+/* galeria */
+.gal .top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.drag figure{height:min(460px,56vh)}.drag figure img{border-radius:14px}.drag figure{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:30px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.lb.on{opacity:1;visibility:visible}.lb img{max-width:100%;max-height:86vh;border-radius:10px}.lb button{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid var(--ln);background:#111;color:#fff;font-size:18px;cursor:pointer}
 @media(max-width:1060px){.cg{grid-template-columns:repeat(3,1fr)}}@media(max-width:780px){.cg{grid-template-columns:1fr 1fr}.cc{padding:18px 16px}.cc h3{font-size:25px}}@media(max-width:420px){.cg{grid-template-columns:1fr}}
 /* pedido */
 .pd{background:#050505;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
@@ -100,7 +116,7 @@ footer.ft{background:#000;border-top:1px solid var(--ln)}footer.ft .big2{font:80
 <body>
 <div class="pre" id="pre" aria-hidden="true"><div><div class="pz"><img src="i/logo.png" alt=""></div><div class="bar"><i id="preb"></i></div></div></div>
 <div class="cur" id="cur"></div>
-<div class="demo" id="demo">Conceito demonstrativo preparado pela MARCHIEZ · logótipo e contactos do cartão da loja · categorias de exemplo · pontos <span class="tbc" title="A confirmar">sublinhados</span> a confirmar</div>
+<div class="demo" id="demo">Conceito demonstrativo preparado pela MARCHIEZ · fotografias e textos da página de Facebook da Auto Prata · pontos <span class="tbc" title="A confirmar">sublinhados</span> a confirmar</div>
 <header class="hd" id="hd"><div class="w">
 <a class="brand" href="#top"><img src="i/carro.png" alt="">Auto <span>Prata</span></a>
 <nav class="mn"><a href="#produtos">Produtos</a><a href="#pedido">Pedir peça</a><a href="#como">Como funciona</a><a href="#visita">Visite-nos</a></nav>
@@ -120,9 +136,9 @@ footer.ft{background:#000;border-top:1px solid var(--ln)}footer.ft .big2{font:80
 <a class="btn b1" href="#pedido">Pedir uma peça</a>
 <a class="btn b2" href="tel:+244927641998"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>927 641 998</a>
 </div>
-<div class="facts fade"><div><b>Retalho</b>compre só o que precisa</div><div><b>Golf 1</b>Kilamba Kiaxi</div><div><b>WhatsApp</b>pedido já escrito</div></div>
+<div class="facts fade"><div><b>Retalho</b>compre só o que precisa</div><div><b>Golf 1</b>Kilamba Kiaxi</div><div><b>Entregas</b>ao domicílio</div></div>
 </div>
-<div class="carw" data-px="-8"><span class="tag">Auto Prata Comércio</span><img src="i/carro.png" alt="Logótipo da Auto Prata: silhueta de carro em vermelho"><div class="glow"></div></div>
+<div class="stack" data-px="-6"><span class="cap">Actualizações de viaturas</span><div class="a"><img src="i/lexus.jpg" alt="Lexus preto com frente actualizada, fotografia da Auto Prata"></div><div class="b"><img src="i/hilux.jpg" alt="Toyota Hilux preta com frente actualizada, fotografia da Auto Prata"></div><img class="lg" src="i/carro.png" alt=""></div>
 </div></section>
 
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
@@ -131,9 +147,16 @@ footer.ft{background:#000;border-top:1px solid var(--ln)}footer.ft .big2{font:80
 <div class="top"><div><p class="ey">Produtos</p><h2 class="split">O que tem <em>na loja.</em></h2></div>
 <p class="lead rv" style="max-width:40ch">Escolha a categoria e peça o preço: a mensagem segue já escrita para o WhatsApp da Auto Prata.</p></div>
 <div class="chips rv" id="cf"></div>
-<div class="cg" id="cg"></div>
-<p class="note rv">Categorias de exemplo para este conceito. Os produtos, as marcas e os preços em loja estão <span class="tbc">a confirmar</span> com a Auto Prata.</p>
+<div class="cg three" id="cg"></div>
+<div class="more rv"><p>Também na loja</p><div class="chips" id="more"></div></div>
+<p class="note rv">Fotografias publicadas pela Auto Prata no Facebook. Modelos disponíveis e preços: <span class="tbc">a confirmar</span> com a loja. As categorias em "Também na loja" são exemplos.</p>
 </div></section>
+
+<section class="gal" id="galeria" style="padding-bottom:70px"><div class="w top">
+<div><p class="ey">Galeria</p><h2 class="split">Na <em>Auto Prata.</em></h2></div>
+<p class="lead rv" style="max-width:38ch">Arraste para ver mais. Toque numa foto para a ver maior.</p></div>
+<div class="drag" id="gal"></div>
+</section>
 
 <section class="pd" id="pedido"><div class="w gd">
 <div>
@@ -145,7 +168,7 @@ footer.ft{background:#000;border-top:1px solid var(--ln)}footer.ft .big2{font:80
 <div><label class="lb2" for="fAn">Ano</label><select class="in" id="fAn"></select></div>
 <div><label class="lb2" for="fNm">O seu nome</label><input class="in" id="fNm" autocomplete="given-name" placeholder="Como o devemos tratar"></div>
 <div class="full"><label class="lb2">Categoria</label><div class="chips" id="fCat"></div></div>
-<div class="full"><label class="lb2" for="fTx">O que procura</label><textarea class="in" id="fTx" placeholder="Ex.: capas de bancos em pele preta, tapetes de borracha, lâmpadas LED H4..."></textarea></div>
+<div class="full"><label class="lb2" for="fTx">O que procura</label><textarea class="in" id="fTx" placeholder="Ex.: faróis LED para Hilux 2015, farolins fumados, bagageiro..."></textarea></div>
 </form>
 </div>
 <aside class="tk rv" id="tk">
@@ -162,7 +185,7 @@ footer.ft{background:#000;border-top:1px solid var(--ln)}footer.ft .big2{font:80
 <div class="st rv">
 <div><b>01</b><h3>Diga o carro</h3><p>Marca, modelo e ano. É o que garante que o acessório serve.</p></div>
 <div><b>02</b><h3>Receba o preço</h3><p>A Auto Prata confirma pelo WhatsApp se tem em loja e quanto custa.</p></div>
-<div><b>03</b><h3>Levante na loja</h3><p>Na Rua 17 de Setembro, Golf 1. Entregas <span class="tbc" title="A confirmar">a confirmar</span>.</p></div>
+<div><b>03</b><h3>Levante ou receba</h3><p>Na loja, na Rua 17 de Setembro, Golf 1, ou com entrega ao domicílio.</p></div>
 </div>
 </div></section>
 
@@ -173,6 +196,7 @@ footer.ft{background:#000;border-top:1px solid var(--ln)}footer.ft .big2{font:80
 <dt>Morada</dt><dd>Rua 17 de Setembro<small>Bairro Golf 1, Município do Kilamba Kiaxi, Luanda</small></dd>
 <dt>Telefone</dt><dd><a href="tel:+244927641998">927 641 998</a><small>Chamadas e WhatsApp (<span class="tbc" title="A confirmar">a confirmar</span>)</small></dd>
 <dt>Horário</dt><dd><span class="tbc" title="A confirmar">A confirmar</span><small>A loja indica os dias e as horas de abertura.</small></dd>
+<dt>Facebook</dt><dd><a href="https://www.facebook.com/p/Auto-prata-Comercial-61585105208024/" target="_blank" rel="noopener">Auto prata Comercial ↗</a><small>Novidades e fotos dos produtos.</small></dd>
 </dl>
 <a class="mapc rv" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%2017%20de%20Setembro%2C%20Golf%201%2C%20Kilamba%20Kiaxi%2C%20Luanda"><span class="rd"></span><span class="pin"></span><div><p class="ey" style="color:#fff">Abrir no mapa ↗</p><p>Golf 1 · Kilamba Kiaxi</p></div></a>
 </div>
@@ -180,7 +204,8 @@ footer.ft{background:#000;border-top:1px solid var(--ln)}footer.ft .big2{font:80
 
 <section class="faq"><div class="w"><p class="ey">Antes de vir</p><h2 class="split" style="margin-bottom:26px">Perguntas <em>frequentes.</em></h2><div id="faq"></div></div></section>
 </main>
-<footer class="ft"><div class="w"><div class="big2" aria-hidden="true">Auto Prata</div><div class="row"><span>Auto Prata Comércio · Rua 17 de Setembro, Golf 1, Kilamba Kiaxi · 927 641 998</span><span>Conceito demonstrativo · Website por MARCHIEZ · +244 950 362 839 · apoiomarchiez@gmail.com</span></div><p style="margin-top:12px">Logótipo e contactos retirados do cartão da loja. Categorias e textos são exemplos para este conceito.</p></div></footer>
+<footer class="ft"><div class="w"><div class="big2" aria-hidden="true">Auto Prata</div><div class="row"><span>Auto Prata Comércio · Rua 17 de Setembro, Golf 1, Kilamba Kiaxi · 927 641 998</span><span>Conceito demonstrativo · Website por MARCHIEZ · +244 950 362 839 · apoiomarchiez@gmail.com</span></div><p style="margin-top:12px">Logótipo, contactos e fotografias da página de Facebook da Auto Prata; os direitos das imagens são de quem as criou. Alguns textos são exemplos para este conceito.</p></div></footer>
+<div class="lb" id="lb"><button type="button" aria-label="Fechar">✕</button><img alt=""></div>
 <div class="mbar" id="mbar"><a class="btn b2" href="tel:+244927641998">Ligar</a><a class="btn b1" href="#pedido">Pedir peça</a></div>
 <div class="toast" id="toast"></div>
 <script src="lenis.min.js"></script>
@@ -200,37 +225,37 @@ cadeado:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 
 chave:'<path d="M14 7a4 4 0 1 1-3.5 6L4 19.5V21h3v-2h2v-2h2l1.5-1.5A4 4 0 0 1 14 7z"/>',
 bat:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M7 4v3M17 4v3M7 13h4M15 11v4M13 13h4"/>'};
 const C=[
-{g:'Interior',i:'banco',t:'Capas de bancos',d:'Para proteger e renovar os bancos do carro.'},
-{g:'Interior',i:'tapete',t:'Tapetes',d:'De borracha ou alcatifa, à medida do modelo.'},
-{g:'Interior',i:'volante',t:'Capas de volante',d:'Mais conforto e melhor pega.'},
-{g:'Tecnologia',i:'som',t:'Som e rádio',d:'Rádios, colunas e ligação ao telemóvel.'},
-{g:'Tecnologia',i:'luz',t:'Iluminação LED',d:'Lâmpadas para faróis e luzes interiores.'},
-{g:'Tecnologia',i:'cam',t:'Câmaras e sensores',d:'Para estacionar com mais segurança.'},
-{g:'Tecnologia',i:'tel',t:'Suportes e carregadores',d:'Para usar o telemóvel no carro.'},
-{g:'Exterior',i:'jante',t:'Jantes e tampões',d:'Para dar outro aspecto ao carro.'},
-{g:'Exterior',i:'chave',t:'Frisos e acabamentos',d:'Detalhes que fazem a diferença.'},
-{g:'Segurança',i:'cadeado',t:'Alarmes e trancas',d:'Protecção contra roubo.'},
-{g:'Segurança',i:'bat',t:'Baterias e cabos',d:'Para não ficar parado na estrada.'},
-{g:'Cuidados',i:'spray',t:'Limpeza e cuidado',d:'Produtos para o interior e a pintura.'}];
-const BR=['Toyota','Hyundai','Kia','Suzuki','Nissan','Mitsubishi','Mercedes-Benz','Volkswagen','Ford','Outra marca'];
-const FAQ=[['Onde fica a loja?','Na Rua 17 de Setembro, Bairro Golf 1, no Município do Kilamba Kiaxi, em Luanda.'],['Como sei se a peça serve no meu carro?','Envie a marca, o modelo e o ano pelo formulário acima. A loja confirma antes de vender.'],['Vendem a retalho?','Sim, a Auto Prata vende acessórios a retalho: pode comprar só uma unidade.'],['Fazem entregas ou montagem?','{tbc}'],['Que formas de pagamento aceitam?','{tbc}']];
+{g:'Iluminação',img:'farol-1',t:'Faróis com barras LED',d:'Faróis com luz diurna em barra LED e lentes de projector.'},
+{g:'Iluminação',img:'farol-2',t:'Faróis LED',d:'Faróis com várias lentes LED e luz diurna em linha.'},
+{g:'Iluminação',img:'farol-3',t:'Faróis com anel de luz',d:'Faróis com anéis de luz à volta das lentes.'},
+{g:'Iluminação',img:'farolins',t:'Farolins traseiros',d:'Farolins para vários modelos, em vermelho e fumado.'},
+{g:'Exterior',img:'bagageiro',t:'Bagageiros de tejadilho',d:'Para levar mais carga em cima do carro.'},
+{g:'Actualizações',img:'hilux',t:'Actualizações de viaturas',d:'Grelha, faróis e frente nova para dar outro ar ao carro.'}];
+const MORE=['Tampões de roda','Capas de bancos','Tapetes','Som e rádio','Câmaras de marcha-atrás','Suportes de telemóvel'];
+const GAL=[['lexus','Frente actualizada'],['farois-loja','Faróis na loja'],['farol-4','Farol com aro de luz'],['farolins','Farolins'],['farol-2','Faróis LED'],['hilux','Hilux com frente nova'],['farol-3','Faróis com anel de luz'],['bagageiro','Bagageiro de tejadilho'],['farol-1','Faróis com barras LED']];
+const BR=['Toyota','Hyundai','Kia','Suzuki','Nissan','Mitsubishi','Mercedes-Benz','Lexus','Volkswagen','Ford','Outra marca'];
+const FAQ=[['Onde fica a loja?','Na Rua 17 de Setembro, Bairro Golf 1, no Município do Kilamba Kiaxi, em Luanda.'],['Como sei se a peça serve no meu carro?','Envie a marca, o modelo e o ano pelo formulário acima. A loja confirma antes de vender.'],['Fazem entregas?','Sim, a Auto Prata faz entregas ao domicílio. Zonas e custo: {tbc}'],['Fazem a montagem?','{tbc}'],['Que formas de pagamento aceitam?','{tbc}']];
 const tb=s=>String(s).replace(/\{tbc\}/g,'<span class="tbc" title="A confirmar">A confirmar com a loja.</span>');
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
 const open=t=>window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank','noopener');
 window.MZ={name:'Auto Prata',
 init(){const $=MZ.$,$$=MZ.$$;
 /* marquee */
-const words=C.map(c=>c.t);$('#mq').innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
+const words=[...C.map(c=>c.t),'Entregas ao domicílio'];$('#mq').innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
 /* categorias */
 const gs=['Tudo',...new Set(C.map(c=>c.g))];$('#cf').innerHTML=gs.map((g,i)=>`<button type="button" class="${i?'':'on'}">${g}</button>`).join('');
-$('#cg').innerHTML=C.map((c,i)=>`<article class="cc rv" data-g="${c.g}" style="transition-delay:${(i%4)*.06}s"><span class="ic">${svg(c.i)}</span><small>${c.g}</small><h3>${c.t}</h3><p>${c.d}</p><button type="button" data-i="${i}">Pedir preço →</button></article>`).join('');
+$('#cg').innerHTML=C.map((c,i)=>`<article class="cc wp rv" data-g="${c.g}" style="transition-delay:${(i%3)*.07}s"><div class="ph"><img src="i/${c.img}.jpg" alt="${c.t}" loading="lazy"></div><div class="bd"><small>${c.g}</small><h3>${c.t}</h3><p>${c.d}</p><button type="button" data-i="${i}">Pedir preço →</button></div></article>`).join('');
+$('#more').innerHTML=MORE.map(m=>`<button type="button" data-m="${m}">${m}</button>`).join('');
+$('#more').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setCat('Outro acessório');$('#fTx').value=b.dataset.m;tick();MZ.go(document.getElementById('pedido'))});
+$('#gal').innerHTML=GAL.map(g=>`<figure data-s="i/${g[0]}.jpg"><img src="i/${g[0]}.jpg" alt="${g[1]}" loading="lazy"><figcaption>${g[1]}</figcaption></figure>`).join('');
+$('#gal').addEventListener('click',e=>{const f=e.target.closest('figure');if(!f)return;$('#lb img').src=f.dataset.s;$('#lb').classList.add('on')});$('#lb').addEventListener('click',()=>$('#lb').classList.remove('on'));
 $$('#cg .cc').forEach(el=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){el.classList.add('in');io.disconnect()}}),{rootMargin:'0px 0px -8% 0px'});io.observe(el)});
 $('#cf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#cf button').forEach(x=>x.classList.toggle('on',x===b));const g=b.textContent;$$('#cg .cc').forEach(x=>x.classList.toggle('off',g!=='Tudo'&&x.dataset.g!==g))});
 $('#cg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=C[+b.dataset.i];setCat(c.t);MZ.go(document.getElementById('pedido'));setTimeout(()=>$('#fMo').focus({preventScroll:true}),900)});
 /* pedido */
 $('#fMa').innerHTML='<option value="">Escolha a marca</option>'+BR.map(b=>`<option>${b}</option>`).join('');
 const y=new Date().getFullYear();$('#fAn').innerHTML='<option value="">Ano</option>'+Array.from({length:30},(_,i)=>`<option>${y-i}</option>`).join('')+'<option>Mais antigo</option>';
-$('#fCat').innerHTML=C.map(c=>`<button type="button">${c.t}</button>`).join('');
+$('#fCat').innerHTML=[...C.map(c=>c.t),'Outro acessório'].map(t=>`<button type="button">${t}</button>`).join('');
 let cat='';const setCat=v=>{cat=v;$$('#fCat button').forEach(x=>x.classList.toggle('on',x.textContent===v));tick()};
 $('#fCat').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCat(b.textContent===cat?'':b.textContent)});
 $('#tNo').textContent='Nº '+String(Math.floor(1000+Math.random()*9000));
