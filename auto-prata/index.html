@@ -68,12 +68,12 @@ background:radial-gradient(120% 70% at 80% 18%,rgba(211,18,27,.30),transparent 5
 .cg.three{grid-template-columns:repeat(3,1fr)}@media(max-width:900px){.cg.three{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cg.three{grid-template-columns:1fr}}
 .more{margin-top:34px;padding:24px;border:1px dashed var(--ln);border-radius:16px}.more p{font:600 11px var(--s);letter-spacing:.18em;text-transform:uppercase;color:var(--mu);margin-bottom:14px}.more .chips{margin-top:0}
 /* hero fotos */
-.stack{position:relative;max-width:470px;margin-left:auto;aspect-ratio:4/5}.stack>*{position:absolute;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.stack{position:relative;width:100%;max-width:470px;justify-self:end;aspect-ratio:4/5}.stack>*{position:absolute;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
 .stack .a{inset:0 0 14% 16%}.stack .b{left:0;bottom:0;width:52%;aspect-ratio:671/578;border:6px solid #0A0A0B}.stack img{width:100%;height:100%;object-fit:cover}
 .stack .a{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s cubic-bezier(.7,0,.2,1) .3s}.stack .b{opacity:0;transform:translateY(30px);transition:opacity 1s .9s,transform 1s .9s}.ready .stack .a{clip-path:inset(0)}.ready .stack .b{opacity:1;transform:none}
 .stack .lg{position:absolute;right:-10px;bottom:6%;width:46%;z-index:3;filter:drop-shadow(0 0 24px rgba(211,18,27,.55));box-shadow:none;border-radius:0;overflow:visible}
 .stack .cap{position:absolute;left:18%;top:-20px;z-index:3;box-shadow:none;border-radius:999px;overflow:visible;font:600 11px var(--s);letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--ac);padding:8px 14px}
-@media(max-width:900px){.stack{margin:0 auto 10px;max-width:400px;width:88%}}
+@media(max-width:900px){.stack{justify-self:center;margin:14px auto 10px;max-width:380px;width:86%;order:-1}}
 /* galeria */
 .gal .top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
 .drag figure{height:min(460px,56vh)}.drag figure img{border-radius:14px}.drag figure{cursor:zoom-in}
