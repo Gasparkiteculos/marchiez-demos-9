@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<script>(function(){var p=location.pathname;if(!/\/$|\.html$/.test(p)){history.replaceState(null,"",p+"/"+location.search+location.hash)}})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Mupapy Burguer · Painel de gestão</title>
+<link rel="icon" href="../favicon.png">
+<style>
+@font-face{font-family:B;src:url(../fonts/lilita-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:M;src:url(../fonts/manrope-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:M;src:url(../fonts/manrope-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:M;src:url(../fonts/manrope-latin-600-normal.woff2) format("woff2");font-weight:600}
+:root{--ac:#151311;--y:#F2B705;--bg:#FFF9EC;--fg:#151311;--mu:#6B6155;--ln:#EEE2C8;--ok:#1F8F4E;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:M,system-ui,sans-serif;background:var(--bg);color:var(--fg);font-size:14px;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.demo{background:var(--y);color:var(--ac);font-weight:600;font-size:12.5px;text-align:center;padding:8px 14px}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:var(--ac);color:#fff;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+aside .lg{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+aside .lg img{width:58px;height:40px;object-fit:contain;background:#000;border-radius:10px;padding:2px}
+aside .lg b{font-family:B;font-size:22px;letter-spacing:.3px;font-weight:400}
+aside .lg small{display:block;font-size:11px;opacity:.75}
+.nv{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;font-weight:600;opacity:.82;text-align:left;width:100%}
+.nv:hover{background:rgba(255,255,255,.1);opacity:1}.nv.on{background:var(--y);color:var(--ac);opacity:1}
+.nv .bd{margin-left:auto;background:var(--y);color:var(--ac);border-radius:20px;padding:1px 8px;font-size:12px}
+aside .ft{margin-top:auto;font-size:11.5px;opacity:.7;line-height:1.45}
+main{padding:22px 26px 60px;min-width:0}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.top h1{font-family:B;font-weight:400;font-size:30px;color:var(--ac)}
+.top p{color:var(--mu);font-size:13px}
+.seg{display:flex;background:#fff;border:1.5px solid var(--ln);border-radius:12px;padding:3px;flex-wrap:wrap}
+.seg button{padding:8px 13px;border-radius:9px;font-weight:600;font-size:13px;color:var(--mu)}
+.seg button.on{background:var(--ac);color:#fff}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ok)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pu 1.6s infinite}
+@keyframes pu{50%{opacity:.25}}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.k{background:var(--card);border:1.5px solid var(--ln);border-radius:16px;padding:14px 16px}
+.k span{font-size:12px;color:var(--mu);font-weight:600}.k b{display:block;font-size:25px;margin-top:4px;letter-spacing:-.5px}
+.k small{font-size:12px;color:var(--mu)}
+.card{background:var(--card);border:1.5px solid var(--ln);border-radius:18px;padding:16px 18px;min-width:0}
+.card h2{font-size:15px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card h2 small{font-weight:500;color:var(--mu);font-size:12px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:14px}
+.kb{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.col{background:#F7EBCF;border-radius:16px;padding:10px;min-height:200px}
+.col h3{font-size:13px;display:flex;justify-content:space-between;padding:4px 6px 10px;color:var(--ac)}
+.col h3 em{font-style:normal;background:#fff;border-radius:20px;padding:0 9px;color:var(--fg)}
+.o{background:#fff;border-radius:13px;padding:11px 12px;margin-bottom:9px;border:1.5px solid transparent;box-shadow:0 1px 0 var(--ln)}
+.o.new{border-color:var(--y);animation:fl 1.2s 3}
+@keyframes fl{50%{background:#FFF3D1}}
+.o .h{display:flex;justify-content:space-between;font-weight:600;font-size:13px}
+.o .h small{color:var(--mu);font-weight:500}
+.o .m{font-size:12px;color:var(--mu);margin:4px 0 6px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:20px;padding:1px 8px;background:#F4E6D0;color:var(--ac)}
+.tag.site{background:#E3F4EA;color:var(--ok)}.tag.pg{background:#E7EEF9;color:#2B4C8C}.tag.np{background:#FDE7E2;color:#B3261E}
+.o ul{list-style:none;font-size:12.5px;margin-bottom:8px}
+.o .f{display:flex;justify-content:space-between;align-items:center}
+.o .f b{font-size:14px}
+.adv{background:var(--ac);color:#fff;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:600}
+.adv.g{background:var(--ok)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:150px;padding-top:8px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bars i{display:block;width:100%;background:var(--y);border-radius:5px 5px 2px 2px;min-height:2px}
+.bars i.now{background:var(--ac)}
+.bars span{font-size:10px;color:var(--mu)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln);gap:10px}
+.row:last-child{border-bottom:0}
+.meter{height:8px;background:#F4E6D0;border-radius:6px;overflow:hidden;flex:1;max-width:140px}
+.meter i{display:block;height:100%;background:var(--ac)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}
+th{font-size:11.5px;color:var(--mu);font-weight:600}
+.tw{overflow-x:auto}
+.sw{position:relative;width:42px;height:24px;border-radius:20px;background:#D9C8AE;transition:.2s;display:inline-block}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--ok)}.sw.on::after{left:21px}
+.pin{border:1.5px solid var(--ln);border-radius:8px;padding:5px 8px;width:92px;font:inherit}
+.view{display:none}.view.on{display:block}
+.note{font-size:12.5px;color:var(--mu);line-height:1.5;margin-top:10px}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--fg);color:#fff;padding:12px 16px;border-radius:12px;font-weight:600;font-size:13px;transform:translateY(120px);transition:.3s;z-index:9;max-width:320px}
+.toast.on{transform:none}
+.cap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mob{display:none}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:820px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:12px;gap:4px}aside .lg{width:100%;margin-bottom:6px}aside .ft{display:none}.nv{width:auto;padding:8px 10px;font-size:13px}main{padding:16px 14px 60px}.kpis{grid-template-columns:repeat(2,1fr)}.kb{grid-template-columns:repeat(4,78vw)}.cap{grid-template-columns:1fr}.top h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="demo">Painel de gestão demonstrativo preparado pela MARCHIEZ · dados fictícios · os pedidos que fizer no <a href="../" style="color:inherit">site da Mupapy</a> aparecem aqui</div>
+<div class="app">
+<aside>
+ <div class="lg"><img src="../i/logo.png" alt=""><div><b>Mupapy</b><small>Painel de gestão</small></div></div>
+ <button class="nv on" data-v="pedidos">Pedidos <span class="bd" id="bdN">0</span></button>
+ <button class="nv" data-v="resumo">Resumo do dia</button>
+ <button class="nv" data-v="menu">Menu e stock</button>
+ <button class="nv" data-v="pagamentos">Pagamentos</button>
+ <button class="nv" data-v="clientes">Clientes</button>
+ <button class="nv" data-v="capacidade">Capacidade</button>
+ <div class="ft">Acesso com palavra-passe: o dono vê tudo; cada funcionário só vê os pedidos.<br><br>MARCHIEZ · marchiez.com</div>
+</aside>
+<main>
+ <div class="top">
+  <div><h1 id="ttl">Pedidos</h1><p><span class="live"><i></i>Ao vivo</span> · <span id="hoje"></span></p></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg" id="per"><button class="on" data-p="hoje">Hoje</button><button data-p="ontem">Ontem</button><button data-p="7d">7 dias</button></div><div class="seg" id="lojas"></div></div>
+ </div>
+ <div class="kpis">
+  <div class="k"><span id="kPl">Pedidos hoje</span><b id="kP">0</b><small id="kPs"></small></div>
+  <div class="k"><span id="kFl">Faturação hoje</span><b id="kF">0</b><small>Kz</small></div>
+  <div class="k"><span>Ticket médio</span><b id="kT">0</b><small>Kz por pedido</small></div>
+  <div class="k"><span>Em curso agora</span><b id="kC">0</b><small>novos + na chapa + prontos</small></div>
+  <div class="k"><span>Tempo médio</span><b id="kM">0</b><small>min do pedido à entrega</small></div>
+ </div>
+
+ <section class="view on" id="v-pedidos">
+  <div class="kb" id="kb"></div>
+  <p class="note">Cada pedido feito no site chega aqui já com o tipo (entrega, levantamento, mesa ou evento), a data e o nome do cliente, e continua a ir para o WhatsApp da Mupapy. A equipa só toca no botão para mudar o estado; o cliente pode ser avisado em cada passo.</p>
+ </section>
+
+ <section class="view" id="v-resumo">
+  <div class="grid2">
+   <div class="card"><h2 id="barT">Pedidos por hora <small>a barra escura é a hora actual</small></h2><div class="bars" id="bars"></div></div>
+   <div class="card"><h2>Zonas de entrega <small class="plb">hoje</small></h2><div id="porLoja"></div></div>
+  </div>
+  <div class="grid2">
+   <div class="card"><h2>Mais vendidos <small class="plb">hoje</small></h2><div id="top"></div></div>
+   <div class="card"><h2>Entrega vs levantamento</h2><div id="tipo"></div></div>
+  </div>
+ </section>
+
+ <section class="view" id="v-menu">
+  <div class="card"><h2>Menu e stock <small>marque «esgotado» e o produto sai do site no momento</small></h2><div class="tw"><table id="tMenu"></table></div>
+  <p class="note">Os preços alterados aqui passam para o site sem precisar de programador. Os preços «a confirmar» são os que não encontrámos publicados.</p></div>
+ </section>
+
+ <section class="view" id="v-pagamentos">
+  <div class="grid2">
+   <div class="card"><h2>Formas de pagamento <small class="plb">hoje</small></h2><div id="pgF"></div></div>
+   <div class="card"><h2>Por cobrar <small>pedidos entregues ou em curso sem pagamento confirmado</small></h2><div id="pgP"></div></div>
+  </div>
+  <div class="card"><h2>Como funciona</h2>
+   <p class="note" style="margin-top:0">1. O cliente escolhe a forma de pagamento no site: Multicaixa Express, transferência, TPA na entrega ou numerário.<br>2. A equipa marca «pago» no pedido quando confirma, como faz hoje.<br>3. Pagamento online automático no site (cartão / Multicaixa) pode ser ligado mais tarde, como passo à parte; este painel já está preparado para o mostrar.</p></div>
+ </section>
+
+ <section class="view" id="v-clientes">
+  <div class="card"><h2>Clientes que mais pedem <small>últimos 30 dias · fictícios</small></h2><div class="tw"><table id="tCli"></table></div>
+  <p class="note">Com a lista de clientes podem enviar as promoções a quem já comprou: as ofertas das quartas-feiras, o Especial de Natal ou um Hiyolo Combo no dia de aniversário.</p></div>
+ </section>
+
+ <section class="view" id="v-capacidade">
+  <div class="card" style="margin-bottom:14px"><h2>150 pedidos por dia <small>teste de carga desta demonstração</small></h2>
+   <div class="cap">
+    <div class="k"><span>Meta diária</span><b>150</b><small>no Lar do Patriota</small></div>
+    <div class="k"><span>No pico (19h–21h)</span><b id="cPk">≈ 1 por minuto</b><small>ao jantar</small></div>
+    <div class="k"><span>Processado nesta demo</span><b id="cDone">0</b><small>pedidos simulados</small></div>
+   </div>
+   <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="adv" id="sim">Simular hora de ponta (60 pedidos)</button><button class="adv g" id="sim300">Simular o dia inteiro (150)</button></div>
+   <p class="note">O site e o painel não têm limite prático para este volume: 150 pedidos por dia são uma fração do que a infraestrutura aguenta. O limite real é a equipa da cozinha. É por isso que os pedidos chegam organizados por estado e por hora, em vez de se perderem no meio das conversas do WhatsApp.</p>
+  </div>
+ </section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const LOJAS=['Lar do Patriota'];
+const PR=[['Hiyolo Combo',6800],['Mr. Mupapy',3800],['Fahita de Frango',4500]];
+const SEMPRECO=['Burger Hiyolo','Burger Smash','Burger King da casa','Burger Tuvetungue'];
+const BEB=[];
+const EXT=[];
+const PRICE={};[...PR,...BEB,...EXT].forEach(x=>PRICE[x[0]]=x[1]);
+const PAG=['Multicaixa Express','TPA na entrega','Transferência','Numerário'];
+const NOMES=['Ana','Bruno','Celso','Delfina','Edson','Fátima','Gelson','Helena','Ivone','Joaquim','Kelly','Luís','Marta','Nelson','Olga','Paulo','Quitéria','Rui','Sílvia','Tony','Úrsula','Vânia','Wilson','Yolanda','Zé'];
+const APEL=['M.','K.','S.','D.','P.','L.','C.','T.','N.','F.'];
+const ZONAS=['Benfica','Talatona','Lar do Patriota','Morro Bento','Camama','Kilamba','Nova Vida','Gamek','Zango','Futungo'];
+const EST=[['novo','Novos'],['chapa','Na chapa'],['caminho','Prontos / a caminho'],['entregue','Entregues']];
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const pick=a=>a[Math.floor(rnd()*a.length)];
+let lojaSel=-1,orders=[],nid=1041,simCount=0,per='hoje',ontem=[],semana=[];
+const now=()=>new Date();
+// curva de procura por hora (12h–00h) com picos ao almoço e ao jantar
+const CURVA={10:2,11:4,12:9,13:11,14:7,15:5,16:5,17:7,18:10,19:14,20:15,21:12,22:7,23:4};
+const SOMA=Object.values(CURVA).reduce((a,b)=>a+b,0);
+function mkOrder(t,estado,src){const loja=0;const it=[];const n=1+Math.floor(rnd()*3);for(let i=0;i<n;i++){const p=pick(PR);const q=rnd()<.7?1:2;it.push([p[0],q])}
+ const tipo=rnd()<.68?'Delivery':'Levantar na loja';const total=it.reduce((s,[k,q])=>s+PRICE[k]*q,0)+(tipo==='Delivery'?1000:0);
+ return{id:nid++,t,loja,tipo,nome:pick(NOMES)+' '+pick(APEL),zona:tipo==='Delivery'?pick(ZONAS):'',it,total,pag:pick(PAG),pago:estado==='entregue'?rnd()<.94:rnd()<.45,estado,src:src||'demo',dur:18+Math.floor(rnd()*24)}}
+function seedDay(){const d=now(),h=d.getHours()+d.getMinutes()/60;orders=[];
+ for(const [hh,w] of Object.entries(CURVA)){const H=+hh;if(H>h)continue;const frac=Math.min(1,h-H);const cnt=Math.round(150*w/SOMA*frac);
+  for(let i=0;i<cnt;i++){const t=new Date(d);t.setHours(H,Math.floor(rnd()*60*frac),0,0);const age=(d-t)/60000;
+   const e=age>45?'entregue':age>25?'caminho':age>8?'chapa':'novo';orders.push(mkOrder(t,e))}}
+ // garante alguns pedidos em curso para a demonstração
+ if(orders.filter(o=>o.estado!=='entregue').length<6){for(let i=0;i<6;i++){const t=new Date(d-(i*4+1)*60000);orders.push(mkOrder(t,['novo','novo','chapa','chapa','caminho','caminho'][i]))}}
+ orders.sort((a,b)=>b.t-a.t)}
+function genDay(base,total){const out=[];for(const [hh,w] of Object.entries(CURVA)){const cnt=Math.round(total*w/SOMA);for(let i=0;i<cnt;i++){const t=new Date(base);t.setHours(+hh,Math.floor(rnd()*60),0,0);out.push(mkOrder(t,'entregue'))}}return out}
+function seedHist(){const d=now();const y=new Date(d);y.setDate(d.getDate()-1);ontem=genDay(y,140+Math.floor(rnd()*20));semana=[];for(let k=7;k>=1;k--){const x=new Date(d);x.setDate(d.getDate()-k);const tot=k===1?ontem.length:110+Math.floor(rnd()*40)+(x.getDay()===3?30:0)+(x.getDay()===5||x.getDay()===6?25:0);semana.push({d:x,os:k===1?ontem:genDay(x,tot)})}}
+function siteOrders(){let s=[];try{s=JSON.parse(localStorage.getItem('mupapyPedidos')||'[]')}catch(e){}return s}
+function mergeSite(){const known=new Set(orders.filter(o=>o.src==='site').map(o=>o.sid));let added=0;
+ siteOrders().forEach(s=>{if(known.has(s.sid))return;const loja=Math.max(0,LOJAS.indexOf(s.loja));orders.unshift({id:nid++,sid:s.sid,t:new Date(s.t),loja,tipo:s.tipo,nome:s.nome||'Cliente do site',zona:'',quando:s.data||'',it:s.it&&s.it.length?s.it:[['Itens combinados no WhatsApp',1]],total:s.total||0,pag:'A confirmar',pago:false,estado:'novo',src:'site',dur:25,fresh:true});added++});
+ if(added)toast(added===1?'Novo pedido do site!':added+' pedidos novos do site!');return added}
+const src=()=>per==='hoje'?orders:per==='ontem'?ontem:semana.flatMap(x=>x.os);const vis=()=>src().filter(o=>lojaSel<0||o.loja===lojaSel);const live=()=>orders.filter(o=>lojaSel<0||o.loja===lojaSel);
+const hm=t=>t.toTimeString().slice(0,5);
+function kpis(){const v=vis();const fat=v.reduce((s,o)=>s+o.total,0);const ent=v.filter(o=>o.estado==='entregue');
+ $('#kP').textContent=v.length;$('#kPs').textContent='no Lar do Patriota';$('#kF').textContent=fmt(fat);$('#kT').textContent=fmt(v.length?fat/v.length:0);
+ $('#kC').textContent=v.filter(o=>o.estado!=='entregue').length;$('#kM').textContent=ent.length?Math.round(ent.reduce((s,o)=>s+o.dur,0)/ent.length):'—';
+ $('#bdN').textContent=live().filter(o=>o.estado==='novo').length;$('#kC').textContent=live().filter(o=>o.estado!=='entregue').length;const L={hoje:'hoje',ontem:'ontem','7d':'· 7 dias'}[per];$('#kPl').textContent='Pedidos '+L;$('#kFl').textContent='Faturação '+L;document.querySelectorAll('.plb').forEach(e=>e.textContent={hoje:'hoje',ontem:'ontem','7d':'últimos 7 dias'}[per])}
+function kanban(){const v=live();$('#kb').innerHTML=EST.map(([k,l])=>{const os=v.filter(o=>o.estado===k);const list=(k==='entregue'?os.slice(0,8):os).map(card).join('');return`<div class="col"><h3>${l}<em>${os.length}</em></h3>${list||'<p class="note" style="padding:0 6px">Sem pedidos.</p>'}${k==='entregue'&&os.length>8?`<p class="note" style="padding:0 6px">+ ${os.length-8} entregues hoje</p>`:''}</div>`}).join('')}
+function card(o){const nx={novo:['Começar','chapa'],chapa:['Pronto','caminho'],caminho:['Entregue','entregue']}[o.estado];
+ return`<div class="o ${o.fresh?'new':''}"><div class="h"><span>#${o.id} · ${o.nome}</span><small>${hm(o.t)}</small></div>
+ <div class="m"><span class="tag">${o.src==='site'?(o.tipo==='Delivery'?'Entrega':o.tipo)+(o.quando?' · '+o.quando:''):o.tipo==='Delivery'?'Entrega'+(o.zona?' · '+o.zona:''):'Levantar'}</span>${o.src==='site'?'<span class="tag site">do site</span>':''}<span class="tag ${o.pago?'pg':'np'}">${o.pago?'Pago':'Por pagar'} · ${o.pag}</span></div>
+ <ul>${o.it.map(([k,q])=>`<li>${q}× ${k}</li>`).join('')}</ul>
+ <div class="f"><b>${o.total?fmt(o.total)+' Kz':'Total a confirmar'}</b><span style="display:flex;gap:6px">${!o.pago?`<button class="adv g" data-pay="${o.id}">Pago</button>`:''}${nx?`<button class="adv" data-go="${o.id}" data-to="${nx[1]}">${nx[0]}</button>`:''}</span></div></div>`}
+function resumo(){const v=vis();const d=now(),H=d.getHours();const byH={};v.forEach(o=>{const h=o.t.getHours();byH[h]=(byH[h]||0)+1});const hrs=[];for(let h=10;h<=23;h++)hrs.push(h);const mx=Math.max(1,...hrs.map(h=>byH[h]||0));
+ if(per==='7d'){const ds=semana.map(x=>[x.d,x.os.filter(o=>lojaSel<0||o.loja===lojaSel).length]);const m7=Math.max(1,...ds.map(x=>x[1]));$('#bars').innerHTML=ds.map(([d,n])=>`<div><i style="height:${n/m7*100}%" title="${n} pedidos"></i><span>${d.toLocaleDateString('pt-PT',{weekday:'short'}).slice(0,3)}</span></div>`).join('')}else $('#bars').innerHTML=hrs.map(h=>`<div><i class="${h===H?'now':''}" style="height:${(byH[h]||0)/mx*100}%" title="${byH[h]||0} pedidos"></i><span>${h}h</span></div>`).join('');
+ const zz={};v.forEach(o=>{if(o.tipo==='Delivery'&&o.zona){zz[o.zona]=zz[o.zona]||[0,0];zz[o.zona][0]++;zz[o.zona][1]+=o.total}});const pl=Object.entries(zz).sort((a,b)=>b[1][0]-a[1][0]).slice(0,6);const mL=Math.max(1,...pl.map(x=>x[1][0]));
+ $('#porLoja').innerHTML=pl.map(([l,[n,f]])=>`<div class="row"><b style="min-width:110px">${l}</b><span class="meter"><i style="width:${n/mL*100}%"></i></span><span>${n} entrega${n>1?"s":""}</span><b>${fmt(f)} Kz</b></div>`).join('')||'<p class="note">Sem entregas neste período.</p>';
+ const cnt={};v.forEach(o=>o.it.forEach(([k,q])=>{if(PRICE[k])cnt[k]=(cnt[k]||0)+q}));const tp=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6);const mt=tp[0]?tp[0][1]:1;
+ $('#top').innerHTML=tp.map(([k,q])=>`<div class="row"><span style="min-width:130px">${k}</span><span class="meter"><i style="width:${q/mt*100}%"></i></span><b>${q}</b></div>`).join('');
+ const dl=v.filter(o=>o.tipo==='Delivery').length;$('#tipo').innerHTML=`<div class="row"><span>Entrega</span><span class="meter"><i style="width:${v.length?dl/v.length*100:0}%"></i></span><b>${dl}</b></div><div class="row"><span>Levantar na loja</span><span class="meter"><i style="width:${v.length?(v.length-dl)/v.length*100:0}%"></i></span><b>${v.length-dl}</b></div><p class="note">Zona com mais entregas (${per==='hoje'?'hoje':per==='ontem'?'ontem':'7 dias'}): <b>${(()=>{const z={};v.forEach(o=>o.zona&&(z[o.zona]=(z[o.zona]||0)+1));return Object.entries(z).sort((a,b)=>b[1]-a[1])[0]?.[0]||'—'})()}</b>.</p>`}
+const STOCK={};PR.map(p=>p[0]).concat(SEMPRECO).forEach(n=>STOCK[n]=[true]);STOCK['Burger Tuvetungue'][0]=false;
+function menu(){const ls=[0];const rows=PR.map(p=>[p[0],PRICE[p[0]]]).concat(SEMPRECO.map(n=>[n,PRICE[n]||'']));$('#tMenu').innerHTML=`<tr><th>Produto</th><th>Preço (Kz)</th><th>No site</th></tr>`+rows.map(([n,p])=>`<tr><td><b>${n}</b></td><td><input class="pin" data-pr="${n}" value="${p}" placeholder="a confirmar" inputmode="numeric"></td>${ls.map(i=>`<td><button class="sw ${STOCK[n][i]?'on':''}" data-st="${n}|${i}" aria-label="Disponível"></button> <small>${STOCK[n][i]?'Disponível':'Esgotado'}</small></td>`).join('')}</tr>`).join('')}
+function pag(){const v=vis();const f={};v.forEach(o=>{f[o.pag]=f[o.pag]||[0,0];f[o.pag][0]++;f[o.pag][1]+=o.total});const mx=Math.max(1,...Object.values(f).map(x=>x[0]));
+ $('#pgF').innerHTML=Object.entries(f).sort((a,b)=>b[1][0]-a[1][0]).map(([k,[n,t]])=>`<div class="row"><span style="min-width:140px">${k}</span><span class="meter"><i style="width:${n/mx*100}%"></i></span><span>${n}</span><b>${fmt(t)} Kz</b></div>`).join('');
+ const np=v.filter(o=>!o.pago);$('#pgP').innerHTML=`<div class="row"><span>Pedidos por cobrar</span><b>${np.length}</b></div><div class="row"><span>Valor por cobrar</span><b>${fmt(np.reduce((s,o)=>s+o.total,0))} Kz</b></div><div class="row"><span>Já recebido hoje</span><b>${fmt(v.filter(o=>o.pago).reduce((s,o)=>s+o.total,0))} Kz</b></div>`}
+function cli(){const s=11;seed=99;const rows=[];for(let i=0;i<10;i++){rows.push([pick(NOMES)+' '+pick(APEL),'9'+(20+Math.floor(rnd()*40))+' *** '+(100+Math.floor(rnd()*899)),pick(ZONAS),4+Math.floor(rnd()*14),pick(PR)[0]])}rows.sort((a,b)=>b[3]-a[3]);seed=Date.now()%2147483647;
+ $('#tCli').innerHTML='<tr><th>Cliente</th><th>Telefone</th><th>Zona</th><th>Pedidos</th><th>Favorito</th></tr>'+rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}
+function $(q){return document.querySelector(q)}
+function render(){kpis();kanban();resumo();menu();pag();$('#cDone').textContent=simCount}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3200)}
+$('#lojas').style.display='none';
+$('#lojas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lojaSel=+b.dataset.l;document.querySelectorAll('#lojas button').forEach(x=>x.classList.toggle('on',x===b));render()});
+$('#per').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;per=b.dataset.p;document.querySelectorAll('#per button').forEach(x=>x.classList.toggle('on',x===b));$('#barT').firstChild.textContent=per==='7d'?'Pedidos por dia ':'Pedidos por hora ';render()});
+document.querySelectorAll('.nv').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nv').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));$('#ttl').textContent=b.textContent.replace(/\d+$/,'').trim();window.scrollTo(0,0)}));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){const o=orders.find(x=>x.id==g.dataset.go);o.estado=g.dataset.to;o.fresh=false;if(o.estado==='entregue')o.dur=Math.max(12,Math.round((now()-o.t)/60000));render();toast(`#${o.id} → ${EST.find(x=>x[0]===o.estado)[1]}`)}
+ const p=e.target.closest('[data-pay]');if(p){const o=orders.find(x=>x.id==p.dataset.pay);o.pago=true;render();toast(`#${o.id} marcado como pago`)}
+ const s=e.target.closest('[data-st]');if(s){const[n,i]=s.dataset.st.split('|');STOCK[n][+i]=!STOCK[n][+i];menu();toast(`${n}: ${STOCK[n][+i]?'disponível':'esgotado'}`)}});
+document.addEventListener('change',e=>{const p=e.target.closest('[data-pr]');if(p){const v=parseInt(p.value.replace(/\D/g,''))||PRICE[p.dataset.pr];if(!v){p.value='';return}PRICE[p.dataset.pr]=v;p.value=v;toast(`${p.dataset.pr}: ${fmt(v)} Kz`)}});
+function simulate(n,spanMin){const d=now();for(let i=0;i<n;i++){const t=new Date(d-Math.random()*spanMin*60000);orders.unshift(mkOrder(t,Math.random()<.5?'entregue':pick(['novo','chapa','caminho'])))}simCount+=n;orders.sort((a,b)=>b.t-a.t);render();toast(`${n} pedidos processados sem atraso`)}
+$('#sim').onclick=()=>simulate(60,60);$('#sim300').onclick=()=>simulate(300,720);
+$('#hoje').textContent=now().toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'});
+seed=(now().getDate()*31+7);seedDay();seedHist();seed=Date.now()%2147483647;mergeSite();cli();render();
+// novo pedido de demonstração de tempos a tempos e verificação dos pedidos do site
+setInterval(()=>{if(mergeSite()){render();return}if(Math.random()<.5){const o=mkOrder(now(),'novo');o.fresh=true;orders.unshift(o);render();toast(`Novo pedido #${o.id} · ${o.tipo==='Delivery'?'entrega':'levantamento'}`)}},20000);
+addEventListener('storage',e=>{if(e.key==='mupapyPedidos'&&mergeSite())render()});
+addEventListener('focus',()=>{if(mergeSite())render()});
+</script>
+</body>
+</html>

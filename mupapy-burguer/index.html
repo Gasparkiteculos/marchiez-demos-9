@@ -78,7 +78,7 @@ footer.ft .big2{font-size:clamp(30px,8.6vw,150px)}</style>
 <body>
 <div class="pre" id="pre" aria-hidden="true"><div><div class="pz">Mupapy Burguer</div><div class="bar"><i id="preb"></i></div></div></div>
 <div class="cur" id="cur"></div>
-<div class="demo" id="demo">Conceito demonstrativo preparado pela MARCHIEZ · fotografias e textos do Instagram @mupapyburguer · pontos <span class="tbc" title="A confirmar">sublinhados</span> a confirmar</div>
+<div class="demo" id="demo">Conceito demonstrativo preparado pela MARCHIEZ · fotografias e textos do Instagram @mupapyburguer · pontos <span class="tbc" title="A confirmar">sublinhados</span> a confirmar · <a href="painel/" style="color:inherit;font-weight:700">ver o painel de gestão →</a></div>
 <header class="hd" id="hd"><div class="w">
 <a class="brand" href="#top" id="brand"></a>
 <nav class="mn" id="nav"></nav>
@@ -189,7 +189,7 @@ const pick=id=>{tipo=id;$$('#tp button').forEach(b=>b.classList.toggle('on',b.da
 $('#tp').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.id)});
 $$('.stp').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d;if(s.dataset.k==='n')N=Math.max(1,Math.min(14,N+d));else PP=Math.max(1,Math.min(T().max||40,PP+d));sum()}));
 const fdate=v=>{try{return new Date(v+'T12:00').toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})}catch(e){return v}};
-$('#fm').addEventListener('submit',e=>{e.preventDefault();const t=T();const nm=$('#fN').value.trim();wa(`Olá! Vi o vosso website e ${L.head}.\n${t.n}\nData: ${fdate($('#fD').value)}${t.nights?'\nNoites: '+N:''}${P.nopeople?'':'\nPessoas: '+PP}${nm?'\nNome: '+nm:''}\n${L.ask}`)});
+$('#fm').addEventListener('submit',e=>{e.preventDefault();const t=T();const nm=$('#fN').value.trim();try{const a=JSON.parse(localStorage.getItem('mupapyPedidos')||'[]');a.push({sid:Date.now()+'',t:new Date().toISOString(),tipo:t.id==='ent'?'Delivery':t.n,nome:nm,data:fdate($('#fD').value)});localStorage.setItem('mupapyPedidos',JSON.stringify(a.slice(-50)))}catch(e){};wa(`Olá! Vi o vosso website e ${L.head}.\n${t.n}\nData: ${fdate($('#fD').value)}${t.nights?'\nNoites: '+N:''}${P.nopeople?'':'\nPessoas: '+PP}${nm?'\nNome: '+nm:''}\n${L.ask}`)});
 $('#bk').addEventListener('submit',e=>{e.preventDefault();pick($('#bkT').value);$('#fD').value=$('#bkD').value;PP=+$('#bkA').value+ +$('#bkC').value;sum();document.getElementById('planear').scrollIntoView({behavior:'smooth'});toast('Confirme os detalhes e envie')});
 sum();
 /* galeria */
