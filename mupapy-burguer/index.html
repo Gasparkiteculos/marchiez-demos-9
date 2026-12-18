@@ -184,7 +184,7 @@ $('#bkT').innerHTML=P.tipos.map(t=>`<option value="${t.id}">${t.n}</option>`).jo
 const T=()=>P.tipos.find(t=>t.id===tipo);
 const sum=()=>{const t=T();$('#nWrap').style.visibility=t.nights?'visible':'hidden';$('#vN').textContent=N;$('#vP').textContent=PP;
 let s=`<b>${t.n}</b>${t.nights?N+(N>1?' noites':' noite')+(P.nopeople?'':' · '):''}${P.nopeople?'':PP+' '+(PP>1?'pessoas':'pessoa')}`;
-if(t.price){const q=t.per==='pessoa'?PP:1;const tot=t.price*q*(t.nights?N:1);s+=`<br>Estimativa: <strong>${kz(tot)}</strong> <span style="opacity:.7">(preço publicado no Instagram${t.when?' em '+t.when:''}; ${L.casa} confirma)</span>`}else s+='<br>Preço: <span class="tbc">a confirmar</span> por '+L.casa.replace(/^a /,'a ');$('#sum').innerHTML=s};
+if(t.price){const q=t.per==='pessoa'?PP:1;const tot=t.price*q*(t.nights?N:1);s+=`<br>Estimativa: <strong>${kz(tot)}</strong> <span style="opacity:.7">(preço publicado no Instagram${t.when?' em '+t.when:''}; ${L.casa} confirma)</span>`}else s+='<br>Preço: <span class="tbc">a confirmar</span> '+(/^a /.test(L.casa)?'pela '+L.casa.slice(2):/^o /.test(L.casa)?'pelo '+L.casa.slice(2):'por '+L.casa);$('#sum').innerHTML=s};
 const pick=id=>{tipo=id;$$('#tp button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));sum()};
 $('#tp').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.id)});
 $$('.stp').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d;if(s.dataset.k==='n')N=Math.max(1,Math.min(14,N+d));else PP=Math.max(1,Math.min(T().max||40,PP+d));sum()}));
