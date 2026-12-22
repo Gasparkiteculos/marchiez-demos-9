@@ -155,7 +155,7 @@ section{padding:110px 0}
 @media(max-width:900px){.pqg{grid-template-columns:1fr}.pqp{height:440px}.nl .row{grid-template-columns:1fr}}
 /* galeria */
 .gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px;margin-top:44px}
-.gal button{border-radius:20px;overflow:hidden;position:relative}.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--o)}.gal button:hover img{transform:scale(1.06)}
+.gal button{border-radius:20px;overflow:hidden;position:relative;min-height:0;display:block}.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--o)}.gal button:hover img{transform:scale(1.06)}
 .gal .t{grid-row:span 2}
 @media(max-width:800px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}}
 .lb{position:fixed;inset:0;z-index:90;background:rgba(15,18,40,.92);display:none;align-items:center;justify-content:center;padding:20px}.lb.on{display:flex}.lb img{max-height:86vh;border-radius:16px}
@@ -178,13 +178,33 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;f
 footer a{color:#fff}.disc{font-size:12.5px;margin-top:18px;opacity:.8;max-width:760px}
 .wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(0,0,0,.35);transition:transform .3s}.wa:hover{transform:scale(1.08)}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:all .35s;z-index:95}.toast.on{opacity:1;transform:translateX(-50%)}
+
+/* dicas */
+.dc{background:var(--navy);color:#fff;overflow:hidden}.dc .h2 em{color:var(--pk2)}.dc .lead2{color:#B9BEDD}
+.dch{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.dcn{display:flex;gap:10px}.dcn button{width:50px;height:50px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);font-size:18px;transition:background .2s}.dcn button:hover{background:rgba(255,255,255,.1)}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;--pd:max(22px,calc((100vw - 1200px)/2 + 22px));padding:40px var(--pd) 10px;scroll-padding-inline:var(--pd);scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.rc{flex:none;width:230px;scroll-snap-align:start;text-decoration:none;color:#fff}
+.rc .im{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#2a3266}
+.rc img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--o)}.rc:hover img{transform:scale(1.05)}
+.rc .pl{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--pk);font-size:13px}
+.rc .tg{position:absolute;left:12px;bottom:12px;background:var(--pk);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:600}
+.rc b{display:block;font:400 19px/1.25 F;margin-top:14px}.rc small{color:#B9BEDD;font-size:13px}
+/* imprensa */
+.pr2{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .4s var(--o),box-shadow .4s}
+.pc:hover{transform:translateY(-5px);box-shadow:0 30px 50px -28px rgba(27,35,80,.35)}
+.pc .im{height:300px;overflow:hidden;background:var(--navy)}.pc img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.pc div.t{padding:20px 22px}.pc small{font:600 11px M;letter-spacing:.16em;text-transform:uppercase;color:var(--pk)}.pc b{display:block;font:400 22px/1.25 F;margin:8px 0 4px}.pc p{color:var(--mu);font-size:14.5px}
+@media(max-width:900px){.pr2{grid-template-columns:1fr}.rc{width:200px}}
+.pqs{display:flex;gap:10px;margin-top:22px}.pqs a{flex:1;border-radius:16px;overflow:hidden;aspect-ratio:4/5;display:block;box-shadow:0 14px 30px -18px rgba(27,35,80,.4)}.pqs img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--o)}.pqs a:hover img{transform:scale(1.06)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .l>span,.hero p.lead,.hero .acts,.trust,.art{transform:none;opacity:1}.rv{opacity:1;transform:none}}
 </style></head>
 <body>
 <div class="demo">Conceito demonstrativo preparado pela <b>MARCHIEZ</b> para a Dra. Liliana Aragão · fotografias do Instagram <b>@draliliana_aragao</b></div>
 <header id="hd"><div class="w">
 <a class="logo" href="#top">Dra. Liliana <i>Aragão</i><small>Pediatra · Luanda</small></a>
-<nav><a href="#sobre">A pediatra</a><a href="#fases">Cada idade</a><a href="#servicos">Consultas</a><a href="#piquenique">Piquenique</a><a href="#local">Onde atendo</a></nav>
+<nav><a href="#sobre">A pediatra</a><a href="#fases">Cada idade</a><a href="#dicas">Dicas</a><a href="#servicos">Consultas</a><a href="#piquenique">Piquenique</a><a href="#local">Onde atendo</a></nav>
 <a class="btn b1" href="#marcar">Marcar consulta</a></div></header>
 
 <section class="hero" id="top"><div class="blob b-a"></div><div class="blob b-b"></div><div class="w">
@@ -216,6 +236,8 @@ footer a{color:#fff}.disc{font-size:12.5px;margin-top:18px;opacity:.8;max-width:
 <p class="vnote">Informação geral, a rever pela Dra. Liliana antes de publicar. Não substitui uma consulta.</p>
 </div></section>
 
+<section class="dc" id="dicas" style="padding-bottom:90px"><div class="w dch"><div class="rv"><span class="ey" style="color:var(--pk2)">Dicas para pais</span><h2 class="h2">Mitos e verdades, <em>sem complicar.</em></h2><p class="lead2">Os vídeos que a Dra. Liliana publica todas as semanas no Instagram, num só sítio.</p></div><div class="dcn"><button type="button" id="rl" aria-label="Anterior">←</button><button type="button" id="rr" aria-label="Seguinte">→</button></div></div>
+<div class="rail" id="rail"></div></section>
 <section id="servicos"><div class="w">
 <div class="rv"><span class="ey">Consultas</span><h2 class="h2">Como <em>posso ajudar.</em></h2></div>
 <div class="sv" id="sv"></div></div></section>
@@ -251,10 +273,15 @@ footer a{color:#fff}.disc{font-size:12.5px;margin-top:18px;opacity:.8;max-width:
 <div style="margin-top:28px"><a class="btn b2" href="#marcar" data-pick="alim">Marcar consulta de aleitamento</a></div></div>
 </div></section>
 
+<section id="imprensa" style="padding-top:20px"><div class="w"><div class="rv"><span class="ey">Fora do consultório</span><h2 class="h2">Em conferências <em>e podcasts.</em></h2></div>
+<div class="pr2"><a class="pc rv" href="https://www.instagram.com/finsangola/p/Dfj8UHotrN1/" target="_blank" rel="noopener"><div class="im"><img src="i/ig23.jpg" alt="Painel FINS 2026: Pediatria em Foco" loading="lazy"></div><div class="t"><small>FINS 2026 · Health Summit</small><b>Pediatria em Foco</b><p>Painelista na Feira Internacional de Saúde, 20 e 21 de Novembro.</p></div></a>
+<a class="pc rv" href="https://www.instagram.com/dinheirolimpo.podcast/reel/Dd69MBAOE8u/" target="_blank" rel="noopener"><div class="im"><img src="i/ig39.jpg" alt="Podcast: Febre de 39 graus é motivo de pânico?" loading="lazy"></div><div class="t"><small>Podcast</small><b>Febre de 39 °C é motivo de pânico?</b><p>Observar a criança, não só o termómetro.</p></div></a>
+<a class="pc rv" href="https://www.instagram.com/draliliana_aragao/p/C0pC8oIuJel/" target="_blank" rel="noopener"><div class="im"><img src="i/ig00.jpg" alt="Quem é a Dra. Liliana?" loading="lazy"></div><div class="t"><small>Instagram</small><b>Quem é a Dra. Liliana?</b><p>A apresentação da pediatra às famílias que a seguem.</p></div></a></div></div></section>
 <section class="pq" id="piquenique"><div class="w pqg">
 <div class="pqp rv"><img class="p1" src="i/pique.jpg" alt="Piquenique dos Fofotos, 2.ª edição"><img class="p2" src="i/fora.jpg" alt="Famílias no Piquenique dos Fofotos"><div class="badge"><div><b>2.ª</b>edição<br>14 Jun 2026</div></div></div>
 <div class="rv"><span class="ey">Piquenique dos Fofotos</span><h2 class="h2">Um dia ao ar livre <em>para pais e filhos.</em></h2>
 <p class="lead2">Com a PEDIFOFA, a Dra. Liliana junta famílias para um dia de brincadeira, conversa e saúde infantil. Deixe o contacto e avisamos quando abrirem as inscrições da 3.ª edição.</p>
+<div class="pqs"><a href="https://www.instagram.com/pedifofaeamigosdosfofotos/p/DeR_tNrjlNx/" target="_blank" rel="noopener"><img src="i/ig35.jpg" alt="Afinal, o que é o Piquenique dos Fofotos?" loading="lazy"></a><a href="https://www.instagram.com/pedifofaeamigosdosfofotos/p/DfsOZHMDqCi/" target="_blank" rel="noopener"><img src="i/ig21.jpg" alt="Pequenas tarefas, grandes fofotos" loading="lazy"></a><a href="https://www.instagram.com/pedifofaeamigosdosfofotos/p/De2C4FCjijy/" target="_blank" rel="noopener"><img src="i/ig29.jpg" alt="5 brincadeiras sem ecrã" loading="lazy"></a></div>
 <form class="nl" id="nl" novalidate><div class="row"><input type="email" id="nE" placeholder="E-mail" autocomplete="email"><input type="tel" id="nT" placeholder="Telemóvel" autocomplete="tel"></div>
 <label class="chk"><input type="checkbox" id="nC"><span>Aceito receber avisos do Piquenique e dicas de saúde infantil por e-mail e WhatsApp. Posso sair quando quiser.</span></label>
 <button class="btn b1" type="submit">Avisem-me da 3.ª edição</button><p class="err" id="nErr" aria-live="polite"></p></form></div>
@@ -337,6 +364,10 @@ $('#nl').onsubmit=e=>{e.preventDefault();const em=$('#nE').value.trim(),t=$('#nT
 if(!/^\S+@\S+\.\S+$/.test(em)&&t.replace(/\D/g,'').length<9){$('#nErr').textContent='Indique o e-mail ou o telemóvel.';return}
 if(!$('#nC').checked){$('#nErr').textContent='Marque a caixa de aceitação.';return}
 $('#nErr').textContent='';$('#nl').innerHTML='<div class="ok" style="padding:20px 0"><div class="tick">✓</div><h3 style="font-size:26px">Fica na lista!</h3><p class="sub">Avisamos quando abrirem as inscrições. (Demonstração: nada foi enviado.)</p></div>'};
+/* dicas */
+const DC=[['ig04','DhD2DNctdFs','Os dentinhos causam febre e diarreia?','Mito ou verdade'],['ig14','Df7ouPXNJx1','Ranho verde precisa de antibiótico?','Mito ou verdade'],['ig17','DfxcWjlNYMM','Menos de 6 meses: precisa de água?','Aleitamento'],['ig31','DeoL2DOtr_6','O bebé fez 6 meses. E agora?','Alimentação'],['ig12','DgDWrprNJd9','Comer não deve ser uma batalha','Alimentação'],['ig10','DginbzTNMc9','Mel antes de 1 ano? Não.','Segurança'],['ig11','DgOA305Rbk8','Como iniciar o desfralde','Desenvolvimento'],['ig32','Deh5ZJ2xN_y','Birras aos 2 anos','Comportamento'],['ig30','Dez3gF6RFbG','O telemóvel tornou-se a solução?','Ecrãs'],['ig24','DffhuW3tqAh','Banho todos os dias dá gripe?','Mito ou verdade'],['ig27','DfAq-9HxL_J','Vacinas de campanha: sim ou não?','Vacinas'],['ig07','DgxvYuBNsix','O seu filho tem drepanocitose?','Informação']];
+$('#rail').innerHTML=DC.map(d=>`<a class="rc" href="https://www.instagram.com/draliliana_aragao/reel/${d[1]}/" target="_blank" rel="noopener"><div class="im"><img src="i/${d[0]}.jpg" alt="${d[2]}" loading="lazy"><span class="pl">▶</span><span class="tg">${d[3]}</span></div><b>${d[2]}</b><small>Ver no Instagram ↗</small></a>`).join('');
+$('#rl').onclick=()=>$('#rail').scrollBy({left:-500,behavior:'smooth'});$('#rr').onclick=()=>$('#rail').scrollBy({left:500,behavior:'smooth'});
 /* galeria */
 const G=[['hero','t','A Dra. Liliana com um bebé'],['eu','','A Dra. Liliana'],['pal','','Palestra sobre os primeiros 2.200 dias'],['pique','t','Piquenique dos Fofotos'],['fora','','Famílias no Piquenique'],['qual','','Na clínica']];
 $('#gal').innerHTML=G.map(g=>`<button type="button" class="${g[1]}" data-src="i/${g[0]}.jpg"><img src="i/${g[0]}.jpg" alt="${g[2]}" loading="lazy"></button>`).join('');
