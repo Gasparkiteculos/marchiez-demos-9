@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<script>(function(){var p=location.pathname;if(!/\/$|\.html$/.test(p)){history.replaceState(null,"",p+"/"+location.search+location.hash)}})()</script>
+<title>Platnium SDRL · Arquitetura e Engenharia</title>
+<meta name="description" content="Arquitetura, engenharia e construção civil em Angola. Do primeiro traço à entrega da chave.">
+<link rel="icon" href="i/marca.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14214a;--navy2:#1d2d5e;--gold:#c69a3d;--gold2:#e2c27a;--stone:#f5f2ec;--paper:#fbfaf7;--ink:#121620;--mute:#5d6372;--line:#ddd6c8;--bp:#0f1a3a;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+figure{margin:0}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.6vw,58px)}
+h2 em,h1 em{font-style:italic;color:var(--gold)}
+.lab{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.lab.n{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:500 14px/1 Inter,sans-serif;padding:15px 22px;border-radius:2px;text-decoration:none;transition:.25s}
+.btn.g{background:var(--gold);color:#1a1405}.btn.g:hover{background:var(--gold2)}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}.btn.o:hover{background:rgba(198,154,61,.12)}
+.btn.n{background:var(--navy);color:#fff}.btn.n:hover{background:var(--navy2)}
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(251,250,247,.9);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:.3s}
+header.s{border-color:var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:60}
+.hd{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:46px;mix-blend-mode:multiply}
+.brand b{font:600 15px/1.1 Inter;letter-spacing:.14em;color:var(--navy)}.brand small{display:block;font:500 9.5px/1.4 "JetBrains Mono";letter-spacing:.16em;color:var(--gold);margin-top:3px}
+nav{display:flex;gap:28px;font-size:14px}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--navy)}
+.hd .btn{padding:12px 16px;font-size:13px}
+@media(max-width:900px){nav{display:none}}
+@media(max-width:520px){.brand small{display:none}.brand b{font-size:13px}.hd .btn{padding:11px 12px;font-size:12px;white-space:nowrap}.hd .btn .lg2{display:none}.hd .btn .sm2{display:inline}}
+.hd .btn .sm2{display:none}
+/* hero */
+.hero{position:relative;padding:56px 0 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;opacity:.45;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.hg{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(46px,7.2vw,96px);color:var(--navy);margin:18px 0 22px}
+.hero p.lead{font-size:18px;color:var(--mute);max-width:520px;font-weight:300}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.chips span{font:500 11px/1 "JetBrains Mono";letter-spacing:.1em;text-transform:uppercase;padding:9px 12px;border:1px solid var(--line);background:#fff;color:var(--navy)}
+.hv{position:relative;aspect-ratio:4/5;max-width:520px;justify-self:end;width:100%}
+.hv .ph{position:absolute;inset:0 18% 14% 0;overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,33,74,.5)}
+.hv .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:kb 16s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.14) translate(-2%,-2%)}}
+.hv .bp{position:absolute;right:0;bottom:0;width:62%;aspect-ratio:1;background:var(--bp);color:#cfd8f5;padding:16px;box-shadow:0 30px 60px -20px rgba(15,26,58,.6)}
+.bp svg{width:100%;height:100%;overflow:visible}
+.bp .ln{fill:none;stroke:#cfd8f5;stroke-width:1.4;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:draw 2.6s cubic-bezier(.6,0,.2,1) forwards}
+.bp .dim{stroke:var(--gold2);stroke-width:.8;fill:none;opacity:0;animation:fade .6s 2.2s forwards}
+.bp text{font:500 7.5px "JetBrains Mono";fill:var(--gold2);letter-spacing:.08em;opacity:0;animation:fade .6s 2.4s forwards}
+.bp .t2{fill:#8c9bd0}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
+.hv .tag{position:absolute;left:-10px;bottom:22%;background:#fff;padding:12px 14px;border-left:3px solid var(--gold);font-size:12px;box-shadow:0 14px 30px -14px rgba(0,0,0,.3)}
+.hv .tag b{display:block;font:600 13px Inter;color:var(--navy)}
+@media(max-width:900px){.hg{grid-template-columns:1fr}.hv{justify-self:start;max-width:440px}}
+/* marquee */
+.mq{background:var(--navy);color:#fff;overflow:hidden;padding:18px 0;white-space:nowrap}
+.mq div{display:inline-flex;gap:44px;animation:mq 34s linear infinite;font-family:"Cormorant Garamond";font-size:26px;font-style:italic}
+.mq span::after{content:"◆";font-style:normal;font-size:10px;color:var(--gold);margin-left:44px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:110px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+.sh p{max-width:420px;color:var(--mute);margin:0}
+.sh h2{margin-top:14px;color:var(--navy)}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.sv{padding:34px 26px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;transition:.35s;background:var(--paper)}
+.sv:first-child{border-left:1px solid var(--line)}
+.sv:hover{background:#fff}
+.sv .no{font:500 11px "JetBrains Mono";color:var(--mute)}
+.sv svg{width:46px;height:46px;margin:26px 0 22px;stroke:var(--navy);fill:none;stroke-width:1.3}
+.sv h3{font-size:30px;color:var(--navy)}
+.sv p{color:var(--mute);font-size:14.5px;margin:10px 0 18px}
+.sv ul{list-style:none;padding:0;margin:0;font-size:13.5px}
+.sv li{padding:8px 0;border-top:1px dashed var(--line);display:flex;gap:10px}
+.sv li::before{content:"—";color:var(--gold)}
+.sv::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--gold);transition:.4s}
+.sv:hover::after{width:100%}
+@media(max-width:980px){.svc{grid-template-columns:1fr 1fr}.sv:nth-child(3){border-left:1px solid var(--line)}}
+@media(max-width:560px){.svc{grid-template-columns:1fr}.sv{border-left:1px solid var(--line)}}
+.note{font:400 12px "JetBrains Mono";color:var(--mute);margin-top:18px}
+/* process */
+.proc{background:var(--bp);color:#dfe5f7;position:relative;overflow:hidden}
+.proc::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px}
+.proc .wrap{position:relative}
+.proc h2{color:#fff}.proc .sh p{color:#9aa7d4}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s}
+.st{padding:0 22px 0 0;position:relative}
+.st .dot{width:14px;height:14px;border:1.5px solid var(--gold);background:var(--bp);transform:rotate(45deg);position:relative;z-index:2}
+.st::before{content:"";position:absolute;top:7px;left:14px;right:0;border-top:1px dashed rgba(226,194,122,.5)}
+.st:last-child::before{display:none}
+.st .k{font:500 11px "JetBrains Mono";color:var(--gold2);letter-spacing:.12em;margin:26px 0 10px}
+.st h3{font-size:27px;color:#fff;margin-bottom:10px}
+.st p{font-size:14px;color:#9aa7d4;margin:0}
+@media(max-width:900px){.steps{grid-template-columns:1fr;gap:34px}.st{padding-left:34px}.st .dot{position:absolute;left:0;top:4px}.st::before{left:6px;top:22px;bottom:-34px;right:auto;border-top:0;border-left:1px dashed rgba(226,194,122,.5)}.st .k{margin-top:0}}
+/* planner */
+.pl{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.form{background:#fff;border:1px solid var(--line);padding:34px}
+.q{margin-bottom:28px}
+.q>label,.q>.ql{display:block;font:600 13px Inter;color:var(--navy);margin-bottom:12px}
+.q>.ql small{font-weight:400;color:var(--mute)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:500 13.5px Inter;padding:11px 14px;background:var(--paper);border:1px solid var(--line);cursor:pointer;color:var(--ink);transition:.2s;border-radius:2px}
+.opts button:hover{border-color:var(--navy)}
+.opts button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.rng{display:flex;align-items:center;gap:18px}
+.rng input{flex:1;accent-color:var(--gold)}
+.rng output{font:500 22px "Cormorant Garamond";color:var(--navy);min-width:96px;text-align:right}
+.fi{width:100%;font:400 15px Inter;padding:13px 14px;border:1px solid var(--line);background:var(--paper);border-radius:2px;color:var(--ink)}
+.fi:focus{outline:2px solid var(--gold);outline-offset:-1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.two{grid-template-columns:1fr}.form{padding:22px}}
+/* title block */
+.tb{position:sticky;top:96px;background:var(--bp);color:#dfe5f7;padding:26px;font-family:"JetBrains Mono",monospace}
+.tb .hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:16px;margin-bottom:6px}
+.tb .hdr img{width:44px;background:#fff;border-radius:50%;padding:2px}
+.tb .ref{font-size:11px;color:var(--gold2);letter-spacing:.1em;text-align:right}
+.tb table{width:100%;border-collapse:collapse;font-size:12px}
+.tb td{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1);vertical-align:top}
+.tb td:first-child{color:#8c9bd0;width:42%;letter-spacing:.06em;font-size:10.5px;text-transform:uppercase;padding-top:13px}
+.tb td:last-child{color:#fff}
+.tb .mini{height:120px;margin:16px 0;border:1px solid rgba(255,255,255,.12);display:grid;place-items:center}
+.tb .mini svg{height:100px}
+.tb .btn{width:100%;justify-content:center;margin-top:16px;font-family:Inter}
+.tb .sm{font-size:10.5px;color:#8c9bd0;margin-top:12px;line-height:1.5}
+@media(max-width:900px){.pl{grid-template-columns:1fr}.tb{position:static}}
+/* portfolio */
+.pf-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.pf-tabs button{font:500 12px "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--mute)}
+.pf-tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pf{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;grid-auto-rows:110px}
+.pi{position:relative;overflow:hidden;cursor:pointer;background:var(--stone);transition:opacity .4s,transform .4s}
+.pi.hide{display:none}
+.pi img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.pi:hover img{transform:scale(1.06)}
+.pi .cap{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(10,16,36,.85));color:#fff}
+.pi .cap b{font:500 22px "Cormorant Garamond";display:block}
+.pi .cap span{font:500 10px "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.pi.ph{background:var(--bp);display:grid;place-items:center;color:#8c9bd0;text-align:center;padding:18px}
+.pi.ph svg{width:70%;max-height:62%;opacity:.8}
+.pi.ph .cap{background:none}
+.a{grid-column:span 5;grid-row:span 4}.b{grid-column:span 4;grid-row:span 4}.c{grid-column:span 3;grid-row:span 2}.d{grid-column:span 3;grid-row:span 2}.e{grid-column:span 6;grid-row:span 3}.f{grid-column:span 6;grid-row:span 3}
+@media(max-width:860px){.pf{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.a,.b,.c,.d,.e,.f{grid-column:span 1;grid-row:span 2}.a{grid-column:span 2}}
+.lb{position:fixed;inset:0;background:rgba(8,12,28,.94);z-index:90;display:grid;place-items:center;padding:30px}
+.lb img{max-height:84vh;width:auto}
+.lb button{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));right:max(18px,env(safe-area-inset-right,0px));background:none;border:1px solid #fff;color:#fff;width:44px;height:44px;font-size:20px;cursor:pointer}
+/* client area */
+.ca{background:var(--stone)}
+.dash{background:#fff;border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(20,33,74,.45);display:grid;grid-template-columns:230px 1fr;min-height:560px}
+.dside{background:var(--navy);color:#cfd8f5;padding:24px 18px;display:flex;flex-direction:column;gap:4px}
+.dside .who{display:flex;gap:10px;align-items:center;margin-bottom:24px}
+.dside .who img{width:38px;background:#fff;border-radius:50%;padding:2px}
+.dside .who b{font:600 13px Inter;color:#fff;display:block}.dside .who small{font-size:11px;color:#8c9bd0}
+.dside button{background:none;border:0;color:#cfd8f5;text-align:left;padding:11px 12px;font:500 13.5px Inter;cursor:pointer;border-radius:2px;display:flex;gap:10px;align-items:center}
+.dside button.on,.dside button:hover{background:rgba(255,255,255,.08);color:#fff}
+.dside button.on{box-shadow:inset 2px 0 0 var(--gold)}
+.dside .ill{margin-top:auto;font:400 10.5px "JetBrains Mono";color:#8c9bd0;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
+.dmain{padding:28px;min-width:0}
+.dmain h3{font-size:30px;color:var(--navy)}
+.dtop{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:start;margin-bottom:24px}
+.badge{font:500 10.5px "JetBrains Mono";letter-spacing:.1em;padding:7px 10px;background:#eef6ee;color:#2b6b3a;text-transform:uppercase}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.kp div{border:1px solid var(--line);padding:16px}
+.kp b{display:block;font:500 30px "Cormorant Garamond";color:var(--navy)}
+.kp span{font:500 10px "JetBrains Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.ring{display:flex;gap:24px;align-items:center}
+.phs{display:grid;gap:12px}
+.ph-r{display:grid;grid-template-columns:170px 1fr 48px;gap:14px;align-items:center;font-size:13.5px}
+.bar{height:8px;background:var(--stone);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--navy);width:0;transition:width 1.2s cubic-bezier(.3,0,.2,1)}
+.bar i.g{background:var(--gold)}
+.ph-r em{font-style:normal;font:500 12px "JetBrains Mono";color:var(--mute);text-align:right}
+.diary{display:grid;gap:14px}
+.dy{display:grid;grid-template-columns:120px 1fr;gap:16px;border:1px solid var(--line);padding:14px}
+.dy .im{aspect-ratio:4/3;background:var(--bp);display:grid;place-items:center;overflow:hidden}
+.dy .im svg{width:80%}
+.dy small{font:500 10.5px "JetBrains Mono";color:var(--gold);letter-spacing:.1em}
+.dy b{display:block;color:var(--navy);margin:4px 0}
+.dy p{margin:0;font-size:13.5px;color:var(--mute)}
+.docs{display:grid;gap:8px}
+.doc{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);padding:14px 16px;font-size:14px}
+.doc span{font:500 10.5px "JetBrains Mono";color:var(--mute)}
+.doc .st2{padding:5px 8px;font:500 10px "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase}
+.ok{background:#eef6ee;color:#2b6b3a}.pend{background:#fbf3e2;color:#8a6414}
+.chat{display:grid;gap:10px;max-width:560px}
+.msg{padding:12px 14px;font-size:14px;max-width:82%}
+.msg.c{background:var(--stone);justify-self:end}.msg.e{background:var(--navy);color:#fff}
+.msg small{display:block;font:400 10.5px "JetBrains Mono";opacity:.6;margin-top:4px}
+.view{display:none}.view.on{display:block;animation:fade .4s forwards;opacity:0}
+@media(max-width:860px){.dash{grid-template-columns:1fr}.dside{flex-direction:row;overflow-x:auto;padding:12px}.dside .who,.dside .ill{display:none}.dside button{white-space:nowrap}.kp{grid-template-columns:1fr 1fr}.ph-r{grid-template-columns:1fr 40px}.ph-r .bar{grid-column:1/-1;grid-row:2}.dy{grid-template-columns:90px 1fr}}
+/* about */
+.ab{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.ab .lg{background:#fff;border:1px solid var(--line);aspect-ratio:1;display:grid;place-items:center;position:relative}
+.ab .lg img{width:72%}
+.ab .lg::after{content:"ESC. 1:1";position:absolute;right:14px;bottom:12px;font:500 10px "JetBrains Mono";color:var(--mute);letter-spacing:.12em}
+.ab blockquote{font:italic 500 clamp(26px,3vw,36px)/1.2 "Cormorant Garamond";color:var(--navy);margin:20px 0 22px;border-left:2px solid var(--gold);padding-left:22px}
+.ab p{color:var(--mute)}
+.sig{display:flex;gap:14px;align-items:center;margin-top:24px}
+.sig .av{width:54px;height:54px;border-radius:50%;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font:500 20px "Cormorant Garamond"}
+.sig b{display:block;color:var(--navy)}.sig small{color:var(--mute);font-size:13px}
+@media(max-width:900px){.ab{grid-template-columns:1fr}.ab .lg{max-width:360px}}
+/* faq */
+.faq{max-width:860px}
+details{border-top:1px solid var(--line);padding:22px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:500 24px "Cormorant Garamond";color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 26px Inter;color:var(--gold);transition:.3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);margin:14px 0 0;max-width:700px}
+/* cta */
+.cta-f{background:var(--navy);color:#fff;text-align:center;position:relative;overflow:hidden}
+.cta-f::before{content:"";position:absolute;inset:0;background:url(i/int-faixa.jpg) center/cover;opacity:.12}
+.cta-f .wrap{position:relative}
+.cta-f h2{font-size:clamp(40px,6vw,76px);color:#fff;margin:18px auto 22px;max-width:900px}
+.cta-f p{color:#b9c3e6;max-width:520px;margin:0 auto 30px}
+.num{font:500 13px "JetBrains Mono";letter-spacing:.08em;color:var(--gold2);margin-top:22px;user-select:all}
+footer{background:#0b1230;color:#8c9bd0;padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));font-size:13px}
+.ft{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.ft img{width:40px;background:#fff;border-radius:50%;padding:2px}
+.ft .l{display:flex;gap:12px;align-items:center}
+.ft a{color:var(--gold2)}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.4)}
+.fab svg{width:28px;fill:#fff}
+.rv{opacity:0;transform:translateY(24px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.demo-b{background:#fbf3e2;color:#6d5212;text-align:center;font:500 11.5px "JetBrains Mono";padding:9px 16px;letter-spacing:.04em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bp .ln{stroke-dashoffset:0}.bp .dim,.bp text{opacity:1}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo-b">Demonstração preparada pela MARCHIEZ para a Platnium SDRL · conteúdos marcados «a confirmar» serão validados convosco</div>
+
+<header id="hd"><div class="wrap hd">
+  <a class="brand" href="#top"><img src="i/marca.png" alt="Platnium SDRL"><span><b>PLATNIUM SDRL</b><small>Arquitetura · Engenharia</small></span></a>
+  <nav><a href="#servicos">Serviços</a><a href="#processo">Processo</a><a href="#projetos">Projetos</a><a href="#obra">Área do cliente</a><a href="#sobre">Sobre</a></nav>
+  <a class="btn n" href="#orcamento"><span class="lg2">Pedir orçamento</span><span class="sm2">Orçamento</span></a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap hg">
+  <div class="rv">
+    <span class="lab">Arquitetura · Engenharia · Construção civil</span>
+    <h1>Do primeiro traço à <em>entrega da chave.</em></h1>
+    <p class="lead">Projetamos, calculamos e construímos. Um só interlocutor do estudo inicial até à obra concluída, para que a sua casa ou o seu edifício saia do papel como foi pensado.</p>
+    <div class="cta"><a class="btn g" href="#orcamento">Planear a minha obra →</a><a class="btn o" href="#projetos">Ver projetos</a></div>
+    <div class="chips"><span>Arquitetura</span><span>Engenharia</span><span>Construção</span><span>Soluções</span></div>
+  </div>
+  <div class="hv rv">
+    <div class="ph"><img src="i/int-esq.jpg" alt="Interior residencial com revestimento em madeira e iluminação de parede"></div>
+    <div class="bp" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <path class="ln" style="--l:640" d="M20 30H180V170H20Z"/>
+        <path class="ln" style="--l:300" d="M20 95H95V170M95 30V70M95 120V170M130 95H180M130 95V130"/>
+        <path class="ln" style="--l:200" d="M60 95a18 18 0 0 1 18-18M95 70a18 18 0 0 1 18 18M150 170a16 16 0 0 1 16-16"/>
+        <path class="ln" style="--l:200" d="M115 30h40M25 120v30M180 50v30"/>
+        <path class="dim" d="M20 14H180M20 10V18M180 10V18M192 30V170M188 30H196M188 170H196"/>
+        <text x="86" y="11">16,00 m</text>
+        <text x="196" y="104" transform="rotate(90 196 104)">14,00 m</text>
+        <text x="36" y="66" class="t2">SALA 32 m²</text>
+        <text x="108" y="66" class="t2">SUITE 18 m²</text>
+        <text x="36" y="138" class="t2">COZINHA</text>
+        <text x="138" y="120" class="t2">WC</text>
+        <text x="20" y="190">PLANTA PISO 0 · ESC. 1:100</text>
+      </svg>
+    </div>
+    <div class="tag"><b>Projeto + obra</b>com a mesma equipa</div>
+  </div>
+</div></section>
+
+<div class="mq" aria-hidden="true"><div>
+<span>Projeto de arquitetura</span><span>Cálculo estrutural</span><span>Licenciamento</span><span>Construção civil</span><span>Remodelação</span><span>Design de interiores</span><span>Fiscalização de obra</span>
+<span>Projeto de arquitetura</span><span>Cálculo estrutural</span><span>Licenciamento</span><span>Construção civil</span><span>Remodelação</span><span>Design de interiores</span><span>Fiscalização de obra</span>
+</div></div>
+
+<section id="servicos"><div class="wrap">
+  <div class="sh rv"><div><span class="lab">01 — Serviços</span><h2>Quatro frentes, <em>uma só equipa.</em></h2></div><p>Os mesmos quatro pilares que assinam a nossa marca. Pode contratar um serviço isolado ou o percurso completo, do terreno à chave.</p></div>
+  <div class="svc">
+    <div class="sv rv"><span class="no">01 / ARQ</span>
+      <svg viewBox="0 0 48 48"><path d="M6 42h36M10 42V18l14-10 14 10v24M18 42V28h12v14M14 22h4M30 22h4"/></svg>
+      <h3>Arquitetura</h3><p>Da ideia ao projeto aprovado, pensado para o clima, o terreno e o orçamento.</p>
+      <ul><li>Estudo prévio e anteprojeto</li><li>Projeto de licenciamento</li><li>Projeto de execução</li><li>Imagens 3D e interiores</li></ul></div>
+    <div class="sv rv"><span class="no">02 / ENG</span>
+      <svg viewBox="0 0 48 48"><path d="M8 42V14h10v28M22 42V6h10v36M36 42V22h6v20M4 42h40M11 20h4M11 26h4M25 12h4M25 18h4M25 24h4"/></svg>
+      <h3>Engenharia</h3><p>Cálculo e especialidades para que a obra seja segura, eficiente e sem surpresas.</p>
+      <ul><li>Estruturas e fundações</li><li>Águas e esgotos</li><li>Eletricidade</li><li>Medições e orçamentação</li></ul></div>
+    <div class="sv rv"><span class="no">03 / CON</span>
+      <svg viewBox="0 0 48 48"><path d="M8 30a16 16 0 0 1 32 0M4 30h40v5H4zM20 14V9h8v5M24 9v5"/></svg>
+      <h3>Construção</h3><p>Execução de obra com equipa, prazos e custos acompanhados de perto.</p>
+      <ul><li>Construção nova</li><li>Remodelação e ampliação</li><li>Acabamentos</li><li>Gestão de empreitada</li></ul></div>
+    <div class="sv rv"><span class="no">04 / SOL</span>
+      <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="7"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2"/></svg>
+      <h3>Soluções</h3><p>Apoio técnico onde a obra precisar: vistorias, pareceres e fiscalização.</p>
+      <ul><li>Fiscalização de obra</li><li>Vistorias e pareceres</li><li>Consultoria técnica</li><li>Manutenção</li></ul></div>
+  </div>
+  <p class="note">* Lista de serviços proposta pela MARCHIEZ a partir do logótipo — a confirmar com a Platnium SDRL.</p>
+</div></section>
+
+<section class="proc" id="processo"><div class="wrap">
+  <div class="sh rv"><div><span class="lab">02 — Como trabalhamos</span><h2>Cinco fases, <em>sem zonas cinzentas.</em></h2></div><p>Sabe sempre em que fase está a sua obra, o que vem a seguir e quem é o responsável.</p></div>
+  <div class="steps">
+    <div class="st rv"><div class="dot"></div><div class="k">FASE 01</div><h3>Conversa e visita</h3><p>Ouvimos o que precisa, visitamos o terreno ou o imóvel e definimos o programa.</p></div>
+    <div class="st rv"><div class="dot"></div><div class="k">FASE 02</div><h3>Estudo e orçamento</h3><p>Primeiras plantas, volumetria 3D e uma estimativa de custo clara.</p></div>
+    <div class="st rv"><div class="dot"></div><div class="k">FASE 03</div><h3>Projeto e licença</h3><p>Arquitetura e especialidades completas, prontas para licenciamento.</p></div>
+    <div class="st rv"><div class="dot"></div><div class="k">FASE 04</div><h3>Obra</h3><p>Execução com relatório semanal, fotografias e controlo de custos.</p></div>
+    <div class="st rv"><div class="dot"></div><div class="k">FASE 05</div><h3>Entrega da chave</h3><p>Vistoria final, telas finais e acompanhamento depois da entrega.</p></div>
+  </div>
+</div></section>
+
+<section id="orcamento"><div class="wrap">
+  <div class="sh rv"><div><span class="lab">03 — Planear a obra</span><h2>Conte-nos a sua obra <em>em 1 minuto.</em></h2></div><p>Responda a seis perguntas. A ficha à direita preenche-se sozinha e segue para o nosso WhatsApp já organizada.</p></div>
+  <div class="pl">
+    <div class="form rv">
+      <div class="q"><span class="ql">Que tipo de obra?</span><div class="opts" data-k="tipo">
+        <button class="on">Moradia</button><button>Apartamento</button><button>Edifício</button><button>Espaço comercial</button><button>Armazém / industrial</button></div></div>
+      <div class="q"><span class="ql">Em que ponto está?</span><div class="opts" data-k="fase">
+        <button class="on">Só tenho a ideia</button><button>Tenho terreno</button><button>Tenho projeto</button><button>Obra já começou</button></div></div>
+      <div class="q"><span class="ql">De que precisa? <small>(pode escolher vários)</small></span><div class="opts" data-k="serv" data-multi>
+        <button class="on">Projeto de arquitetura</button><button>Engenharia / cálculo</button><button class="on">Construção</button><button>Licenciamento</button><button>Interiores</button><button>Fiscalização</button></div></div>
+      <div class="q"><label for="area">Área aproximada</label><div class="rng"><input id="area" type="range" min="40" max="2000" step="10" value="250"><output id="areaO">250 m²</output></div></div>
+      <div class="q two">
+        <div><label class="ql" for="loc" style="display:block;font:600 13px Inter;color:var(--navy);margin-bottom:12px">Localização</label><input class="fi" id="loc" placeholder="Ex.: Talatona, Luanda"></div>
+        <div><label class="ql" for="prz" style="display:block;font:600 13px Inter;color:var(--navy);margin-bottom:12px">Quando quer começar?</label>
+          <select class="fi" id="prz"><option>O mais breve possível</option><option>Nos próximos 3 meses</option><option>Daqui a 6 meses</option><option>Ainda estou a avaliar</option></select></div>
+      </div>
+      <div class="q two" style="margin-bottom:0">
+        <div><label for="nm" style="display:block;font:600 13px Inter;color:var(--navy);margin-bottom:12px">O seu nome</label><input class="fi" id="nm" placeholder="Nome e apelido"></div>
+        <div><label for="obs" style="display:block;font:600 13px Inter;color:var(--navy);margin-bottom:12px">Notas (opcional)</label><input class="fi" id="obs" placeholder="Ex.: T4 com piscina"></div>
+      </div>
+    </div>
+    <aside class="tb rv" aria-live="polite">
+      <div class="hdr"><img src="i/logo-round.png" alt=""><div class="ref">FICHA DE PEDIDO<br><span id="ref">PS-0000</span></div></div>
+      <div class="mini"><svg id="mini" viewBox="0 0 120 100"></svg></div>
+      <table>
+        <tr><td>Cliente</td><td id="tNm">—</td></tr>
+        <tr><td>Tipo de obra</td><td id="tTipo"></td></tr>
+        <tr><td>Situação</td><td id="tFase"></td></tr>
+        <tr><td>Serviços</td><td id="tServ"></td></tr>
+        <tr><td>Área</td><td id="tArea"></td></tr>
+        <tr><td>Local · início</td><td id="tLoc"></td></tr>
+      </table>
+      <a class="btn g" id="send" href="#" target="_blank" rel="noopener">Enviar ficha pelo WhatsApp →</a>
+      <p class="sm">O orçamento é feito pela equipa depois de analisar o pedido. Não apresentamos preços automáticos porque cada obra é diferente.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section id="projetos" style="padding-top:40px"><div class="wrap">
+  <div class="sh rv"><div><span class="lab">04 — Projetos</span><h2>Obra feita <em>fala por nós.</em></h2></div>
+    <div class="pf-tabs"><button class="on" data-f="all">Todos</button><button data-f="res">Residencial</button><button data-f="int">Interiores</button><button data-f="com">Comercial</button></div></div>
+  <div class="pf">
+    <figure class="pi a rv" data-c="int res" data-src="i/int-esq.jpg"><img src="i/int-esq.jpg" alt="Sala com revestimento ripado em madeira"><figcaption class="cap"><span>Interiores · a confirmar</span><b>Sala de estar · moradia</b></figcaption></figure>
+    <figure class="pi b rv" data-c="int res" data-src="i/int-dir.jpg"><img src="i/int-dir.jpg" alt="Zona de refeições com mesa em mármore"><figcaption class="cap"><span>Interiores · a confirmar</span><b>Zona de refeições</b></figcaption></figure>
+    <figure class="pi c ph rv" data-c="res"><svg viewBox="0 0 100 70" fill="none" stroke="currentColor" stroke-width="1"><path d="M10 60V30l40-22 40 22v30zM40 60V42h20v18M20 36h10v10H20zM70 36h10v10H70z"/></svg><figcaption class="cap"><span>Residencial</span><b>Fotografia a inserir</b></figcaption></figure>
+    <figure class="pi d ph rv" data-c="com"><svg viewBox="0 0 100 70" fill="none" stroke="currentColor" stroke-width="1"><path d="M10 62h80M18 62V14h28v48M54 62V28h28v34M24 20h6M34 20h6M24 30h6M34 30h6M24 40h6M34 40h6M60 34h6M70 34h6M60 44h6M70 44h6"/></svg><figcaption class="cap"><span>Comercial</span><b>Fotografia a inserir</b></figcaption></figure>
+    <figure class="pi e ph rv" data-c="res"><svg viewBox="0 0 160 70" fill="none" stroke="currentColor" stroke-width="1"><path d="M6 64h148M20 64V30h60v34M80 64V18h56v46M20 30l30-18 30 18M90 28h36v14H90zM34 44h12v20H34zM56 40h14v12H56zM98 50h22v14H98z"/></svg><figcaption class="cap"><span>Residencial · construção</span><b>Projeto 05 · em curso</b></figcaption></figure>
+    <figure class="pi f ph rv" data-c="com"><svg viewBox="0 0 160 70" fill="none" stroke="currentColor" stroke-width="1"><path d="M6 64h148M14 64V24h132v40M14 24l66-16 66 16M30 36h20v28H30zM62 36h36v16H62zM110 36h20v28h-20z"/></svg><figcaption class="cap"><span>Comercial · armazém</span><b>Fotografia a inserir</b></figcaption></figure>
+  </div>
+  <p class="note">* As duas fotografias vêm da capa do vosso WhatsApp Business. As restantes caixas recebem as fotografias das vossas obras.</p>
+</div></section>
+
+<section class="ca" id="obra"><div class="wrap">
+  <div class="sh rv"><div><span class="lab">05 — Área do cliente</span><h2>Acompanhe a obra <em>sem sair de casa.</em></h2></div><p>Cada cliente recebe um acesso privado com o progresso, o diário de obra com fotografias, os documentos e uma linha direta com o engenheiro responsável.</p></div>
+  <div class="dash rv">
+    <div class="dside">
+      <div class="who"><img src="i/logo-round.png" alt=""><div><b>Sr. Exemplo</b><small>Moradia T4 · Talatona</small></div></div>
+      <button class="on" data-v="v1">◧ Resumo</button><button data-v="v2">▤ Diário de obra</button><button data-v="v3">▢ Documentos</button><button data-v="v4">◌ Mensagens</button>
+      <div class="ill">DADOS ILUSTRATIVOS<br>Demo MARCHIEZ</div>
+    </div>
+    <div class="dmain">
+      <div class="view on" id="v1">
+        <div class="dtop"><div><span class="lab n">Obra PS-2026-014</span><h3>Moradia T4 · Talatona</h3></div><span class="badge">● Dentro do prazo</span></div>
+        <div class="kp"><div><b data-c="62">0%</b><span>Progresso</span></div><div><b>Sem. 19</b><span>de 30 semanas</span></div><div><b>14</b><span>Relatórios</span></div><div><b>12/01</b><span>Próxima visita</span></div></div>
+        <div class="phs">
+          <div class="ph-r"><span>Fundações</span><div class="bar"><i data-w="100"></i></div><em>100%</em></div>
+          <div class="ph-r"><span>Estrutura</span><div class="bar"><i data-w="100"></i></div><em>100%</em></div>
+          <div class="ph-r"><span>Alvenarias</span><div class="bar"><i data-w="85"></i></div><em>85%</em></div>
+          <div class="ph-r"><span>Instalações técnicas</span><div class="bar"><i class="g" data-w="45"></i></div><em>45%</em></div>
+          <div class="ph-r"><span>Cobertura</span><div class="bar"><i class="g" data-w="30"></i></div><em>30%</em></div>
+          <div class="ph-r"><span>Acabamentos</span><div class="bar"><i data-w="0"></i></div><em>0%</em></div>
+        </div>
+      </div>
+      <div class="view" id="v2">
+        <div class="dtop"><div><span class="lab n">Diário de obra</span><h3>Últimos relatórios</h3></div></div>
+        <div class="diary">
+          <div class="dy"><div class="im"><svg viewBox="0 0 80 60" fill="none" stroke="#8c9bd0"><path d="M6 54h68M14 54V24h52v30M14 24l26-14 26 14M24 34h10v20M46 34h12v10"/></svg></div><div><small>SEMANA 19 · 22/12/2026</small><b>Rede elétrica do piso 1 concluída</b><p>Tubagem embutida nos quartos e sala. Inspeção do engenheiro de especialidade marcada para 05/01.</p></div></div>
+          <div class="dy"><div class="im"><svg viewBox="0 0 80 60" fill="none" stroke="#8c9bd0"><path d="M6 54h68M10 54V20h60v34M10 20h60M22 20v34M38 20v34M54 20v34"/></svg></div><div><small>SEMANA 18 · 15/12/2026</small><b>Alvenarias exteriores a 85%</b><p>Paredes do alçado norte fechadas. Cliente aprovou a alteração da janela da suite.</p></div></div>
+          <div class="dy"><div class="im"><svg viewBox="0 0 80 60" fill="none" stroke="#8c9bd0"><path d="M6 54h68M16 54V14h48v40M16 30h48M40 14v40"/></svg></div><div><small>SEMANA 17 · 08/12/2026</small><b>Laje do piso 1 betonada</b><p>Ensaios do betão recolhidos. Descofragem prevista para daqui a 21 dias.</p></div></div>
+        </div>
+      </div>
+      <div class="view" id="v3">
+        <div class="dtop"><div><span class="lab n">Documentos</span><h3>Tudo num só lugar</h3></div></div>
+        <div class="docs">
+          <div class="doc"><div>Projeto de arquitetura<br><span>PDF · 24 páginas</span></div><span class="st2 ok">Aprovado</span></div>
+          <div class="doc"><div>Projeto de estruturas<br><span>PDF · 18 páginas</span></div><span class="st2 ok">Aprovado</span></div>
+          <div class="doc"><div>Licença de construção<br><span>PDF</span></div><span class="st2 ok">Emitida</span></div>
+          <div class="doc"><div>Orçamento revisto · v3<br><span>PDF</span></div><span class="st2 pend">Aguarda aprovação</span></div>
+          <div class="doc"><div>Mapa de acabamentos<br><span>PDF</span></div><span class="st2 pend">Em preparação</span></div>
+        </div>
+      </div>
+      <div class="view" id="v4">
+        <div class="dtop"><div><span class="lab n">Mensagens</span><h3>Linha direta com a obra</h3></div></div>
+        <div class="chat">
+          <div class="msg e">Bom dia! Esta semana fechámos a rede elétrica do piso 1. As fotografias já estão no diário.<small>Eng.º responsável · 22/12 09:14</small></div>
+          <div class="msg c">Perfeito, obrigado. Podemos ver as cores da fachada na próxima visita?<small>Cliente · 22/12 10:02</small></div>
+          <div class="msg e">Claro. Levamos as amostras na visita de 12/01.<small>Eng.º responsável · 22/12 10:20</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="sobre"><div class="wrap ab">
+  <div class="lg rv"><img src="i/logo-round.png" alt="Logótipo Platnium SDRL — Arquitetura e Engenharia"></div>
+  <div class="rv">
+    <span class="lab">06 — Quem somos</span>
+    <h2 style="color:var(--navy);margin-top:14px">Uma casa sólida começa <em>num bom projeto.</em></h2>
+    <blockquote>«Projetamos sonhos, construímos…» <span style="font-size:.6em;color:var(--mute)">(frase do logótipo — a confirmar)</span></blockquote>
+    <p>A Platnium SDRL junta arquitetura, engenharia e construção civil numa só equipa. Acompanhamos famílias e empresas desde o primeiro esboço até à entrega da obra, com rigor técnico e atenção ao detalhe. <i>(Texto de apresentação, ano de fundação e obras de referência a confirmar com a Platnium.)</i></p>
+    <div class="sig"><div class="av">JM</div><div><b>José Maringá</b><small>Fundador · Platnium SDRL</small></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="sh rv"><div><span class="lab">07 — Perguntas frequentes</span><h2>Antes de <em>começar.</em></h2></div></div>
+  <div class="faq rv">
+    <details><summary>Fazem só o projeto ou também a obra?</summary><p>As duas coisas. Pode contratar apenas o projeto de arquitetura e engenharia, apenas a construção, ou o percurso completo com a mesma equipa.</p></details>
+    <details><summary>Tratam do licenciamento?</summary><p>Preparamos as peças técnicas necessárias para o pedido de licença e acompanhamos o processo. Os prazos dependem da entidade licenciadora. <i>(a confirmar)</i></p></details>
+    <details><summary>Como é feito o orçamento?</summary><p>Depois da conversa inicial e da visita, apresentamos uma estimativa. Com o projeto concluído, o orçamento passa a ser detalhado por fases e materiais.</p></details>
+    <details><summary>Como acompanho a obra se não estiver em Luanda?</summary><p>Pela área do cliente: relatório semanal com fotografias, documentos e mensagens diretas com o engenheiro responsável.</p></details>
+    <details><summary>Trabalham fora de Luanda?</summary><p>Zonas de atuação a confirmar com a Platnium SDRL.</p></details>
+  </div>
+</div></section>
+
+<section class="cta-f"><div class="wrap rv">
+  <span class="lab">Vamos conversar</span>
+  <h2>A sua próxima obra começa <em>com uma mensagem.</em></h2>
+  <p>Envie-nos a ideia, o terreno ou o projeto. Respondemos com os próximos passos.</p>
+  <a class="btn g" href="https://wa.me/244938991824?text=Ol%C3%A1%20Platnium%20SDRL%2C%20gostaria%20de%20falar%20sobre%20uma%20obra." target="_blank" rel="noopener">Falar no WhatsApp →</a>
+  <div class="num">+244 938 991 824</div>
+</div></section>
+</main>
+
+<footer><div class="wrap ft">
+  <div class="l"><img src="i/logo-round.png" alt=""><span>© 2026 Platnium SDRL · Arquitetura e Engenharia</span></div>
+  <span>Demonstração criada por <a href="https://marchiez.com" target="_blank" rel="noopener">MARCHIEZ</a></span>
+</div></footer>
+
+<a class="fab" href="https://wa.me/244938991824" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<div class="lb" id="lb" hidden><button aria-label="Fechar">×</button><img alt=""></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+addEventListener('scroll',()=>$('#hd').classList.toggle('s',scrollY>10),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+// planner
+const st={tipo:'Moradia',fase:'Só tenho a ideia',serv:['Projeto de arquitetura','Construção']};
+$$('.opts').forEach(g=>{const k=g.dataset.k,m=g.hasAttribute('data-multi');g.querySelectorAll('button').forEach(b=>b.type='button');g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(m){b.classList.toggle('on');st[k]=[...g.querySelectorAll('.on')].map(x=>x.textContent)}else{g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[k]=b.textContent}upd()})});
+const ref='PS-'+String(Math.floor(1000+Math.random()*9000));$('#ref').textContent=ref;
+['area','loc','prz','nm','obs'].forEach(id=>$('#'+id).addEventListener('input',upd));
+function mini(){const a=+$('#area').value,s=Math.max(.35,Math.min(1,Math.sqrt(a)/40)),w=100*s,h=80*s,x=(120-w)/2,y=(100-h)/2;
+ const t=st.tipo;let inner='';
+ if(t==='Edifício'){for(let i=1;i<4;i++)inner+=`<path d="M${x} ${y+h*i/4}H${x+w}"/>`}
+ else if(t==='Armazém / industrial'){inner=`<path d="M${x+w/3} ${y}V${y+h}M${x+2*w/3} ${y}V${y+h}"/>`}
+ else{inner=`<path d="M${x} ${y+h*.55}H${x+w*.5}V${y+h}M${x+w*.5} ${y}V${y+h*.35}M${x+w*.68} ${y+h*.55}H${x+w}"/>`}
+ $('#mini').innerHTML=`<g fill="none" stroke="#cfd8f5" stroke-width="1"><rect x="${x}" y="${y}" width="${w}" height="${h}"/>${inner}</g><path d="M${x} ${y-6}H${x+w}" stroke="#e2c27a" stroke-width=".6"/><text x="60" y="${y-9}" text-anchor="middle" font-family="JetBrains Mono" font-size="6" fill="#e2c27a">${a} m²</text>`}
+function upd(){const a=$('#area').value;$('#areaO').textContent=a+' m²';
+ $('#tNm').textContent=$('#nm').value||'—';$('#tTipo').textContent=st.tipo;$('#tFase').textContent=st.fase;$('#tServ').textContent=st.serv.join(', ')||'—';$('#tArea').textContent='≈ '+a+' m²';$('#tLoc').textContent=($('#loc').value||'Local a indicar')+' · '+$('#prz').value;mini();
+ const msg=`Olá Platnium SDRL! Ficha de pedido ${ref}\n\nNome: ${$('#nm').value||'-'}\nTipo de obra: ${st.tipo}\nSituação: ${st.fase}\nServiços: ${st.serv.join(', ')||'-'}\nÁrea aproximada: ${a} m²\nLocal: ${$('#loc').value||'-'}\nInício: ${$('#prz').value}\nNotas: ${$('#obs').value||'-'}`;
+ $('#send').href='https://wa.me/244938991824?text='+encodeURIComponent(msg)}
+upd();
+// portfolio
+$$('.pf-tabs button').forEach(b=>b.onclick=()=>{$$('.pf-tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=b.dataset.f;$$('.pi').forEach(p=>p.classList.toggle('hide',f!=='all'&&!p.dataset.c.includes(f)))});
+const lb=$('#lb');$$('.pi[data-src]').forEach(p=>p.onclick=()=>{lb.querySelector('img').src=p.dataset.src;lb.hidden=false});
+lb.onclick=e=>{if(e.target!==lb.querySelector('img'))lb.hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
+// dashboard
+function bars(){$$('.view.on .bar i').forEach(i=>requestAnimationFrame(()=>i.style.width=i.dataset.w+'%'));$$('.view.on [data-c]').forEach(b=>{const t=+b.dataset.c;let n=0;const s=setInterval(()=>{n+=2;b.textContent=Math.min(n,t)+'%';if(n>=t)clearInterval(s)},20)})}
+$$('.dside button').forEach(b=>b.onclick=()=>{$$('.dside button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$$('.view').forEach(v=>v.classList.remove('on'));$('#'+b.dataset.v).classList.add('on');bars()});
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){bars();o.disconnect()}},{threshold:.3}).observe($('.dash'));
+</script>
+</body>
+</html>
