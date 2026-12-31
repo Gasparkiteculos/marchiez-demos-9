@@ -8,7 +8,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://marchiez.com/demo/novo-cs-automoveis/">
 <meta property="og:title" content="Novo CS Automóveis"><meta property="og:description" content="Conceito demonstrativo de website preparado pela MARCHIEZ.">
 <meta property="og:image" content="https://marchiez.com/demo/novo-cs-automoveis/og.jpg"><meta name="theme-color" content="#0D0E10">
-<link rel="icon" href="favicon.png"><link rel="preload" href="i/hero.jpg" as="image">
+<link rel="icon" href="favicon.png"><link rel="preload" href="i/hero.jpg" as="image" media="(min-width:641px)"><link rel="preload" href="i/hero-m.jpg" as="image" media="(max-width:640px)">
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:A;src:url(fonts/archivo-latin-wdth-normal.woff2) format("woff2-variations");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -52,23 +52,23 @@ button,input,select{font:inherit;color:inherit}
 .mm a{font-family:A;font-stretch:118%;font-weight:700;font-size:34px;padding:8px 0;border-bottom:1px solid var(--ln)}
 /* hero */
 .hero{position:relative;min-height:calc(100svh - 106px);display:flex;align-items:flex-end;overflow:hidden;margin-top:-72px;padding-top:72px}
-.hero .bgp{position:absolute;inset:0}
-.hero .bgp img{width:100%;height:100%;object-fit:cover;object-position:60% 55%;transform:scale(1.06);animation:kb 14s ease-out forwards}
+.hero .bgp{position:absolute;top:0;bottom:0;right:0;left:46%}
+.hero .bgp picture{display:block;width:100%;height:100%}.hero .bgp img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.05);animation:kb 14s ease-out forwards}
 @keyframes kb{to{transform:scale(1)}}
-.hero .bgp:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,14,16,.94) 0%,rgba(13,14,16,.78) 38%,rgba(13,14,16,.15) 75%),linear-gradient(0deg,rgba(13,14,16,1) 0%,rgba(13,14,16,0) 40%)}
+.hero .bgp:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,14,16,1) 0%,rgba(13,14,16,.55) 14%,rgba(13,14,16,0) 34%),linear-gradient(0deg,rgba(13,14,16,1) 0%,rgba(13,14,16,0) 22%),linear-gradient(180deg,rgba(13,14,16,.6) 0%,rgba(13,14,16,0) 18%)}
 .hero .w{position:relative;width:100%;padding-bottom:64px}
 .hero .ey{margin-bottom:22px}
-.hero h1{font-size:clamp(44px,7.4vw,104px);max-width:11ch}
+.hero h1{font-size:clamp(44px,6.2vw,92px);max-width:9.5ch}
 .hero h1 em{font-style:normal;color:var(--red2)}
-.hero p.lead{max-width:520px;color:#d5d6da;font-size:18px;margin:26px 0 32px}
+.hero p.lead{max-width:470px;color:#d5d6da;font-size:18px;margin:26px 0 32px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.promo{position:absolute;right:28px;bottom:64px;width:300px;background:rgba(22,23,26,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--ln);border-radius:var(--r);padding:20px 22px}
-.promo small{font:600 10px/1 M;letter-spacing:.2em;text-transform:uppercase;color:var(--red2)}
-.promo h3{font-family:A;font-stretch:112%;font-size:22px;font-weight:700;margin:10px 0 4px}
+.promo{margin-top:34px;display:inline-grid;grid-template-columns:auto auto;align-items:center;column-gap:26px;row-gap:2px;background:rgba(22,23,26,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--ln);border-radius:var(--r);padding:20px 22px}
+.promo small{grid-column:1/-1;font:600 10px/1 M;letter-spacing:.2em;text-transform:uppercase;color:var(--red2)}
+.promo h3{font-family:A;font-stretch:112%;font-size:20px;font-weight:700;margin:8px 0 0}
 .promo s{color:var(--mu);font-size:14px}
 .promo .pr{font-family:A;font-stretch:115%;font-weight:760;font-size:30px;letter-spacing:-.01em}
-.promo .sv{display:inline-block;margin-top:8px;font-size:12px;background:rgba(225,18,43,.16);color:#ff8090;padding:4px 10px;border-radius:99px}
-.promo a{display:block;margin-top:14px;font-size:13px;color:#fff;text-decoration:underline;text-underline-offset:4px}
+.promo .sv{display:inline-block;margin-top:4px;font-size:12px;background:rgba(225,18,43,.16);color:#ff8090;padding:4px 10px;border-radius:99px}
+.promo a{grid-column:1/-1;display:block;margin-top:10px;font-size:13px;color:#fff;text-decoration:underline;text-underline-offset:4px}
 /* brands */
 .brands{border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
 .brands .w{display:grid;grid-template-columns:repeat(4,1fr)}
@@ -91,7 +91,7 @@ section{scroll-margin-top:72px}
 /* natal */
 .natal .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:20px}
 .natal .ph{border-radius:var(--r);overflow:hidden;position:relative;min-height:520px}
-.natal .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.natal .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 .natal .ph .cap{position:absolute;left:20px;bottom:20px;background:rgba(255,255,255,.92);color:var(--ink);font-size:13px;padding:8px 14px;border-radius:99px}
 .offers{display:grid;gap:20px}
 .of{background:#fff;border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:6px;border:1px solid rgba(0,0,0,.06)}
@@ -103,6 +103,7 @@ section{scroll-margin-top:72px}
 .of .sv{font-size:14px;color:#1d7a46;font-weight:600}
 .of .ac{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
 .of .btn.b2{border-color:rgba(0,0,0,.2);color:var(--ink)}
+.ofs{flex-direction:row;align-items:center;justify-content:space-between;gap:20px;padding:24px 30px}.ofs h4{font-size:17px;font-weight:600;margin-bottom:4px}.ofs p{font-size:14px;max-width:420px}.ofs .btn{flex:none}
 .cd{display:flex;gap:10px;margin-top:4px}
 .cd div{background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;min-width:70px;text-align:center}
 .cd b{display:block;font-family:A;font-stretch:115%;font-size:26px;font-weight:760;line-height:1}
@@ -118,8 +119,9 @@ section{scroll-margin-top:72px}
 .car .im{aspect-ratio:4/3;position:relative;overflow:hidden;background:var(--s2)}
 .car .im img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .car:hover .im img{transform:scale(1.04)}
-.car .ty{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;background:radial-gradient(120% 90% at 85% 0%,rgba(225,18,43,.42),transparent 60%),linear-gradient(160deg,#24262b,#121316)}
-.car .ty b{font-family:A;font-stretch:125%;font-weight:800;font-size:clamp(44px,5vw,64px);line-height:.9;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.55)}
+.car .ty{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 14px),radial-gradient(110% 90% at 88% 0%,rgba(225,18,43,.5),transparent 58%),linear-gradient(160deg,#26282d,#111215)}
+.car .ty:before{content:"";position:absolute;left:24px;top:24px;width:34px;height:3px;background:var(--red2)}
+.car .ty b{font-family:A;font-stretch:125%;font-weight:800;font-size:clamp(42px,4.6vw,60px);line-height:.9;color:rgba(255,255,255,.06);-webkit-text-stroke:1.3px rgba(255,255,255,.7)}
 .car .ty span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:10px}
 .car .bdg{position:absolute;top:14px;left:14px;font:600 10px/1 M;letter-spacing:.16em;text-transform:uppercase;padding:7px 10px;border-radius:99px;background:var(--red);color:#fff}
 .car .bd{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
@@ -157,6 +159,7 @@ section{scroll-margin-top:72px}
 .mos figure:hover img{transform:scale(1.04)}
 .mos figcaption{position:absolute;left:12px;bottom:12px;font-size:12px;background:rgba(13,14,16,.7);color:#fff;padding:6px 11px;border-radius:99px;backdrop-filter:blur(6px)}
 .m1{grid-column:span 7;grid-row:span 4}.m2{grid-column:span 5;grid-row:span 2}.m3{grid-column:span 5;grid-row:span 2}.m4{grid-column:span 4;grid-row:span 3}.m5{grid-column:span 4;grid-row:span 3}.m6{grid-column:span 4;grid-row:span 3}
+.m5 img{object-position:50% 60%}.m6 img{object-position:60% 50%}
 /* services */
 .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
 .svx{background:var(--bg);padding:34px 30px;min-height:230px;display:flex;flex-direction:column;gap:12px;transition:background .3s}
@@ -166,7 +169,7 @@ section{scroll-margin-top:72px}
 .svx p{color:var(--mu);font-size:15px}
 .fleet{margin-top:18px;display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
 .fl{border-radius:var(--r);overflow:hidden;position:relative;min-height:360px;background:var(--s1);border:1px solid var(--ln)}
-.fl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.fl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 60%;opacity:.8}
 .fl .tx{position:absolute;inset:auto 0 0 0;padding:30px;background:linear-gradient(0deg,rgba(13,14,16,.96),rgba(13,14,16,0))}
 .fl h3{font-family:A;font-stretch:118%;font-size:32px;font-weight:760}
 .fl p{color:#cfd0d4;max-width:440px;margin:8px 0 16px}
@@ -198,7 +201,7 @@ section{scroll-margin-top:72px}
 /* stand */
 .stand .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .stand .ph{border-radius:var(--r);overflow:hidden;min-height:460px;position:relative}
-.stand .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stand .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 50%}
 .info{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:34px;display:flex;flex-direction:column;gap:22px}
 .info .it small{display:block;font:600 11px/1 M;letter-spacing:.18em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}
 .info .it p{font-size:18px}
@@ -235,7 +238,7 @@ section{scroll-margin-top:72px}
 @media (max-width:1020px){
 .nav,.hd .hbtn{display:none}.burger{display:block}
 .promo{position:relative;right:auto;bottom:auto;width:100%;max-width:420px;margin-top:30px}
-.hero{align-items:flex-end}.hero .w{padding-bottom:40px}
+.hero{align-items:flex-end}.hero .w{padding-bottom:40px}.hero .bgp{left:40%}
 .brands .w{grid-template-columns:repeat(2,1fr)}.br:nth-child(3){border-left:0;padding-left:0}.br:nth-child(-n+2){border-bottom:1px solid var(--ln)}
 .cat{grid-template-columns:repeat(2,1fr)}
 .natal .grid,.prop .grid,.stand .grid,.fleet{grid-template-columns:1fr}
@@ -246,9 +249,15 @@ section{scroll-margin-top:72px}
 @media (max-width:640px){
 .w{padding:0 20px}
 .sec{padding:84px 0}
-.hero{min-height:auto;padding-top:300px}
-.hero .bgp img{object-position:68% 40%}
-.hero .bgp:after{background:linear-gradient(0deg,rgba(13,14,16,1) 0%,rgba(13,14,16,.88) 45%,rgba(13,14,16,.1) 80%)}
+.hero{display:block;min-height:0;padding-top:72px}
+.hero .bgp{position:relative;aspect-ratio:4/3;margin:0}
+.hero .bgp img{object-position:50% 50%}
+.hero .bgp:after{background:linear-gradient(0deg,rgba(13,14,16,1) 0%,rgba(13,14,16,0) 38%),linear-gradient(180deg,rgba(13,14,16,.7) 0%,rgba(13,14,16,0) 30%)}
+.hero .bgp{left:0}
+.hero .w{margin-top:2px;padding-bottom:44px}
+.hero h1{font-size:44px}
+.kx{display:none}
+.promo{display:grid;width:100%;max-width:none}
 .hero p.lead{font-size:16px}
 .cta .btn{flex:1}
 .br{padding-left:16px}.br b{font-size:20px}
@@ -257,8 +266,11 @@ section{scroll-margin-top:72px}
 .cmp .sel>div{padding:12px}
 .cmp td{padding:12px;font-size:13px}.cmp td:first-child{width:96px;font-size:11px}
 .cmp .pr td:not(:first-child){font-size:16px}
-.mos{grid-auto-rows:90px;gap:10px}
-.m1{grid-column:span 12;grid-row:span 4}.m2,.m3{grid-column:span 6;grid-row:span 2}.m4,.m5,.m6{grid-column:span 4;grid-row:span 2}
+.mos{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:10px}
+.mos figure{grid-row:auto!important}
+.m1{grid-column:1/-1;aspect-ratio:4/3}.m2,.m3{grid-column:1/-1;aspect-ratio:1.9}.m4,.m5{grid-column:span 1;aspect-ratio:1}.m6{grid-column:1/-1;aspect-ratio:16/10}
+.m3{display:none}
+.mos figcaption{font-size:11px;left:8px;bottom:8px}
 .form{padding:24px 20px}
 .seg button{font-size:12px}
 .of .pr{font-size:34px}
@@ -266,6 +278,10 @@ section{scroll-margin-top:72px}
 .mbar .btn{height:46px}
 .cmpbar{bottom:84px}
 .ft{padding-bottom:140px}
+.fl{min-height:0}.fl:not(.fl2) img{position:relative;aspect-ratio:16/10;height:auto;opacity:1}.fl .tx{position:relative;background:none;padding:22px 20px 24px}.fl h3{font-size:26px}
+.stand .ph{min-height:0;aspect-ratio:1}
+.natal .ph{min-height:0;aspect-ratio:4/5}
+.ofs{flex-direction:column;align-items:flex-start}
 }
 </style>
 </head>
@@ -273,27 +289,25 @@ section{scroll-margin-top:72px}
 <div class="demo">Conceito demonstrativo preparado pela <b>MARCHIEZ</b> · fotografias, preços e textos do Instagram @novo.cs.angola · pontos <span class="tbc" title="A confirmar">sublinhados</span> a confirmar</div>
 <header class="hd" id="hd"><div class="w">
 <a class="logo" href="#top"><b>NOVO <i>CS</i></b><span>Automóveis</span></a>
-<nav class="nav"><a href="#natal">Natal</a><a href="#viaturas">Viaturas</a><a href="#comparar">Comparar</a><a href="#servicos">Serviços</a><a href="#stand">Stand</a></nav>
+<nav class="nav"><a href="#natal">Promoções</a><a href="#viaturas">Viaturas</a><a href="#comparar">Comparar</a><a href="#servicos">Serviços</a><a href="#stand">Stand</a></nav>
 <a class="btn b1 hbtn" href="#proposta">Pedir proposta</a>
 <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 </div></header>
-<div class="mm" id="mm"><a href="#natal">Natal</a><a href="#viaturas">Viaturas</a><a href="#comparar">Comparar</a><a href="#servicos">Serviços</a><a href="#proposta">Pedir proposta</a><a href="#stand">Stand</a></div>
+<div class="mm" id="mm"><a href="#natal">Promoções</a><a href="#viaturas">Viaturas</a><a href="#comparar">Comparar</a><a href="#servicos">Serviços</a><a href="#proposta">Pedir proposta</a><a href="#stand">Stand</a></div>
 
 <main id="top">
 <section class="hero">
-<div class="bgp"><img src="i/hero.jpg" alt="MG ZS em exposição no stand da Novo CS Automóveis"></div>
+<div class="bgp"><picture><source media="(max-width:640px)" srcset="i/hero-m.jpg"><img src="i/hero.jpg" width="1200" height="1200" fetchpriority="high" decoding="async" alt="ZNA Z9 GT laranja no parque da Novo CS Automóveis"></picture></div>
 <div class="w">
-<p class="ey">MG · Z9 · DongFeng · Higer — Kikuxi, Luanda</p>
+<p class="ey">MG · Z9 · DongFeng · Higer<span class="kx"> — Kikuxi, Luanda</span></p>
 <h1 class="d">Chegou a vez do seu <em>carro novo.</em></h1>
 <p class="lead">SUVs MG, pick-ups Z9 e DongFeng, autocarros Higer e camiões Howo, todos novos, num stand na Via Expressa. Veja os preços, compare os modelos e peça a proposta pelo WhatsApp.</p>
 <div class="cta"><a class="btn b1" href="#viaturas">Ver viaturas</a><a class="btn b2" href="#proposta">Marcar test drive</a></div>
 <aside class="promo">
-<small>Promoção de Natal</small>
-<h3>MG ZS</h3>
-<s>15.800.000 Kz</s>
-<div class="pr">13.980.000 Kz</div>
-<span class="sv">Poupa 1.820.000 Kz</span>
-<a href="#natal">Ver as ofertas de Natal →</a>
+<small>Promoção · Dezembro 2026</small>
+<div><h3>MG ZS</h3><s>15.800.000 Kz</s></div>
+<div><div class="pr">13.980.000 Kz</div><span class="sv">Poupa 1.820.000 Kz</span></div>
+<a href="#natal">Ver as promoções →</a>
 </aside>
 </div>
 </section>
@@ -306,13 +320,13 @@ section{scroll-margin-top:72px}
 </div></div>
 
 <section class="sec lt natal" id="natal"><div class="w">
-<div class="hh rv"><div><p class="ey">Ofertas de Natal</p><h2 class="d">Termine o ano <em>de carro novo.</em></h2></div><p>Os dois modelos em promoção neste Natal. Reserve pelo WhatsApp e confirme a disponibilidade e as cores com a equipa.</p></div>
+<div class="hh rv"><div><p class="ey">Promoções</p><h2 class="d">Comece o ano <em>de carro novo.</em></h2></div><p>Os dois modelos que a Novo CS pôs em promoção em Dezembro. Reserve pelo WhatsApp e confirme a disponibilidade, as cores e a validade com a equipa.</p></div>
 <div class="grid">
-<div class="ph rv"><img src="i/laco.jpg" alt="MG com laço vermelho pronto para entrega na Novo CS" loading="lazy"><span class="cap">Pronto para entregar</span></div>
+<div class="ph rv"><img src="i/natal.jpg" width="1000" height="1429" alt="MG com laço vermelho pronto para entrega na Novo CS" loading="lazy" decoding="async"><span class="cap">Pronto para entregar</span></div>
 <div class="offers">
-<div class="of rv"><span class="tg">Natal</span><h3>MG ZS</h3><p class="mu">SUV compacto, em várias cores.</p><div class="row"><span class="pr">13.980.000 Kz</span><s>15.800.000</s></div><span class="sv">Poupa 1.820.000 Kz</span><div class="ac"><button class="btn b1" data-want="zs">Reservar o MG ZS</button><a class="btn b2" href="#viaturas">Ver detalhes</a></div></div>
-<div class="of rv"><span class="tg">Natal</span><h3>Z9 Plug-in Híbrido Intermédio</h3><p class="mu">Pick-up híbrida plug-in.</p><div class="row"><span class="pr">34.000.000 Kz</span><s>35.000.000</s></div><span class="sv">Poupa 1.000.000 Kz</span><div class="ac"><button class="btn b1" data-want="z9i">Reservar o Z9</button><a class="btn b2" href="#comparar">Comparar versões</a></div></div>
-<div class="of rv" style="padding:24px 30px"><p class="mu" style="font-size:13px">Faltam para o fim do ano</p><div class="cd" id="cd"></div><p class="mu" style="font-size:12px;margin-top:8px">Prazo da promoção <span class="tbc" title="A confirmar">a confirmar</span>.</p></div>
+<div class="of rv"><span class="tg">Dez 2026</span><h3>MG ZS</h3><p class="mu">SUV compacto, em várias cores.</p><div class="row"><span class="pr">13.980.000 Kz</span><s>15.800.000</s></div><span class="sv">Poupa 1.820.000 Kz</span><div class="ac"><button class="btn b1" data-want="zs">Reservar o MG ZS</button><a class="btn b2" href="#viaturas">Ver detalhes</a></div></div>
+<div class="of rv"><span class="tg">Dez 2026</span><h3>Z9 Plug-in Híbrido Intermédio</h3><p class="mu">Pick-up híbrida plug-in.</p><div class="row"><span class="pr">34.000.000 Kz</span><s>35.000.000</s></div><span class="sv">Poupa 1.000.000 Kz</span><div class="ac"><button class="btn b1" data-want="z9i">Reservar o Z9</button><a class="btn b2" href="#comparar">Comparar versões</a></div></div>
+<div class="of ofs rv"><div><h4>Reserva pelo WhatsApp</h4><p class="mu">Diga o modelo e a cor. A equipa confirma a disponibilidade e marca a visita ao stand. Validade das promoções <span class="tbc" title="A confirmar">a confirmar</span>.</p></div><a class="btn b2 wa" href="#">Falar com a equipa</a></div>
 </div></div>
 </div></section>
 
@@ -331,12 +345,12 @@ section{scroll-margin-top:72px}
 <section class="sec lt" id="detalhes"><div class="w">
 <div class="hh rv"><div><p class="ey">No stand</p><h2 class="d">Detalhes que <em>se sentem.</em></h2></div><p>Fotografias da própria Novo CS: o stand, as viaturas que chegam e as que já foram entregues.</p></div>
 <div class="mos rv">
-<figure class="m1"><img src="i/z9-gt.jpg" alt="ZNA Z9 GT laranja" loading="lazy"><figcaption>ZNA Z9 GT</figcaption></figure>
-<figure class="m2"><img src="i/rx5.jpg" alt="Farol do MG RX5" loading="lazy"><figcaption>MG RX5</figcaption></figure>
-<figure class="m3"><img src="i/z9-verde.jpg" alt="Pick-up Z9 em estrada de terra" loading="lazy"><figcaption>Z9 fora de estrada</figcaption></figure>
-<figure class="m4"><img src="i/interior.jpg" alt="Interior de um MG" loading="lazy"><figcaption>Interior MG</figcaption></figure>
-<figure class="m5"><img src="i/z9-farol.jpg" alt="Farol do Z9" loading="lazy"><figcaption>Z9 · luz diurna</figcaption></figure>
-<figure class="m6"><img src="i/z9-tras.jpg" alt="Traseira da pick-up Z9 azul" loading="lazy"><figcaption>Z9 · caixa de carga</figcaption></figure>
+<figure class="m1"><img src="i/m-zs.jpg" width="1300" height="975" alt="MG ZS preto no showroom da Novo CS" loading="lazy" decoding="async"><figcaption>MG ZS no showroom</figcaption></figure>
+<figure class="m2"><img src="i/m-portas.jpg" width="558" height="294" alt="Pick-up branca de cabine dupla com as portas abertas" loading="lazy" decoding="async"><figcaption>Pick-up de cabine dupla</figcaption></figure>
+<figure class="m3"><img src="i/m-verde.jpg" width="640" height="337" alt="Pick-up Z9 em estrada de terra" loading="lazy" decoding="async"><figcaption>Z9 fora de estrada</figcaption></figure>
+<figure class="m4"><img src="i/m-interior.jpg" width="900" height="900" alt="Interior de um MG" loading="lazy" decoding="async"><figcaption>Interior MG</figcaption></figure>
+<figure class="m5"><img src="i/m-farol.jpg" width="640" height="640" alt="Farol do Z9" loading="lazy" decoding="async"><figcaption>Z9 · luz diurna</figcaption></figure>
+<figure class="m6"><img src="i/m-tras.jpg" width="568" height="568" alt="Traseira da pick-up Z9 azul" loading="lazy" decoding="async"><figcaption>Z9 · caixa de carga</figcaption></figure>
 </div>
 </div></section>
 
@@ -351,7 +365,7 @@ section{scroll-margin-top:72px}
 <div class="svx"><i>06</i><h3>Stand no Shopping MDC</h3><p>De Outubro a Janeiro, também no Shopping MDC, com descontos especiais.</p></div>
 </div>
 <div class="fleet">
-<div class="fl rv"><img src="i/higer.jpg" alt="Inauguração de um autocarro Higer na Novo CS" loading="lazy"><div class="tx"><p class="ey">Frotas e empresas</p><h3>Autocarros e camiões para trabalhar.</h3><p>Autocarros Higer para transporte de passageiros e camiões Howo para carga. Proposta para frotas pelo WhatsApp.</p><button class="btn b1" data-want="higer">Pedir proposta de frota</button></div></div>
+<div class="fl rv"><img src="i/f-higer.jpg" width="1152" height="720" alt="Apresentação de um autocarro Higer na Novo CS" loading="lazy" decoding="async"><div class="tx"><p class="ey">Frotas e empresas</p><h3>Autocarros e camiões para trabalhar.</h3><p>Autocarros Higer para transporte de passageiros e camiões Howo para carga. Proposta para frotas pelo WhatsApp.</p><button class="btn b1" data-want="higer">Pedir proposta de frota</button></div></div>
 <div class="fl fl2 rv"><p class="ey">Pesados publicados</p>
 <div class="li"><b>Higer KLQ6129G</b><span>95.000.000 Kz · Fev 2026</span></div>
 <div class="li"><b>Higer V12 Pro</b><span>Disponível · preço <span class="tbc" title="A confirmar">a confirmar</span></span></div>
@@ -385,7 +399,7 @@ section{scroll-margin-top:72px}
 <section class="sec stand" id="stand"><div class="w">
 <div class="hh rv"><div><p class="ey">O stand</p><h2 class="d">Na Via <em>Expressa.</em></h2></div><p>Fachada com MG, DongFeng e Higer, no Kikuxi, a 200 metros da Refriango.</p></div>
 <div class="grid">
-<div class="ph rv"><img src="i/fachada.jpg" alt="Fachada do stand com as marcas MG, DongFeng e Higer" loading="lazy"></div>
+<div class="ph rv"><img src="i/fachada.jpg" width="900" height="900" alt="Fachada do stand com as marcas MG, DongFeng e Higer" loading="lazy" decoding="async"></div>
 <div class="info rv">
 <div class="it"><small>Morada</small><p>Via Expressa, Av. Fidel Castro Ruiz, a 200 m da Refriango · Kikuxi, Luanda</p></div>
 <div class="it"><small>Telefone e WhatsApp</small><p><a href="tel:+244940222776">940 222 776</a> · <a href="tel:+244941666122">941 666 122</a></p></div>
@@ -418,17 +432,17 @@ const WA='244940222776';
 const T='<span class="tbc" title="A confirmar">a confirmar</span>';
 // catalogue: families with variants
 const F=[
-{id:'zs',b:'MG',n:'MG ZS',c:'suv',img:'i/zs.jpg',bdg:'Natal',v:[{id:'zs',n:'MG ZS',p:13980000,o:15800000,dt:'Dez 2026',sp:{tipo:'SUV compacto',cor:'Várias cores'}}]},
-{id:'z9',b:'Nissan · ZNA',n:'Z9',c:'pick',img:'i/z9-azul.jpg',bdg:'Natal',v:[
- {id:'z9i',n:'Plug-in Híbrido Intermédio',l:'Híbrido Int.',p:34000000,o:35000000,dt:'Dez 2026',img:'i/z9-cinza.jpg',sp:{tipo:'Pick-up',en:'Híbrido plug-in'}},
- {id:'z9f',n:'Plug-in Híbrido Full',l:'Híbrido Full',p:42000000,dt:'Ago 2026',img:'i/z9-azul.jpg',sp:{tipo:'Pick-up',en:'Híbrido plug-in',mo:'1.5 turbo · 1497 cc',cv:349,au:135,tr:'4x4',ca:'Câmara 540°',vo:'353,28 V'}},
- {id:'z9full',n:'Full',l:'Full',p:40000000,o:43000000,dt:'Jul 2026',img:'i/z9-gt.jpg',sp:{tipo:'Pick-up'}},
- {id:'z9pp',n:'Power Performance',l:'Power Perf.',p:38000000,dt:'Mai 2026',img:'i/z9-verde.jpg',sp:{tipo:'Pick-up',en:'Gasóleo',mo:'2.3 turbo · 4 cilindros',nm:500,vm:170,cx:'7 velocidades',lu:5,dep:73}},
- {id:'z9b',n:'Diesel Básico',l:'Diesel',p:0,dt:'Nov 2026',img:'i/z9-farol.jpg',sp:{tipo:'Pick-up',en:'Gasóleo',mo:'2.3 turbo · 4 cilindros',cv:190,cx:'Automática',ca:'Câmara traseira'}}]},
+{id:'zs',b:'MG',n:'MG ZS',c:'suv',img:'i/c-zs.jpg',bdg:'Promoção',v:[{id:'zs',n:'MG ZS',p:13980000,o:15800000,dt:'Dez 2026',sp:{tipo:'SUV compacto',cor:'Várias cores'}}]},
+{id:'z9',b:'Nissan · ZNA',n:'Z9',c:'pick',img:'i/c-z9.jpg',bdg:'Promoção',v:[
+ {id:'z9i',n:'Plug-in Híbrido Intermédio',l:'Híbrido Int.',p:34000000,o:35000000,dt:'Dez 2026',sp:{tipo:'Pick-up',en:'Híbrido plug-in'}},
+ {id:'z9f',n:'Plug-in Híbrido Full',l:'Híbrido Full',p:42000000,dt:'Ago 2026',sp:{tipo:'Pick-up',en:'Híbrido plug-in',mo:'1.5 turbo · 1497 cc',cv:349,au:135,tr:'4x4',ca:'Câmara 540°',vo:'353,28 V'}},
+ {id:'z9full',n:'Full',l:'Full',p:40000000,o:43000000,dt:'Jul 2026',sp:{tipo:'Pick-up'}},
+ {id:'z9pp',n:'Power Performance',l:'Power Perf.',p:38000000,dt:'Mai 2026',sp:{tipo:'Pick-up',en:'Gasóleo',mo:'2.3 turbo · 4 cilindros',nm:500,vm:170,cx:'7 velocidades',lu:5,dep:73}},
+ {id:'z9b',n:'Diesel Básico',l:'Diesel',p:0,dt:'Nov 2026',sp:{tipo:'Pick-up',en:'Gasóleo',mo:'2.3 turbo · 4 cilindros',cv:190,cx:'Automática',ca:'Câmara traseira'}}]},
 {id:'rich6',b:'DongFeng',n:'Rich 6',c:'pick',ty:'RICH 6',v:[{id:'rich6',n:'DongFeng Rich 6',p:27000000,o:30000000,dt:'Ago 2026',sp:{tipo:'Pick-up',en:'Gasóleo',mo:'2.3 turbo · 4 cilindros',nm:380,vm:160,cx:'6 velocidades',lu:5,dep:73}}]},
-{id:'rx5',b:'MG',n:'MG RX5',c:'suv',img:'i/rx5.jpg',v:[{id:'rx5',n:'MG RX5',p:21000000,dt:'Jan 2026',sp:{tipo:'SUV',cor:'Várias cores'}}]},
+{id:'rx5',b:'MG',n:'MG RX5',c:'suv',img:'i/c-rx5.jpg',v:[{id:'rx5',n:'MG RX5',p:21000000,dt:'Jan 2026',sp:{tipo:'SUV',cor:'Várias cores'}}]},
 {id:'esc',b:'DongFeng',n:'Rich ESC',c:'pick',ty:'RICH ESC',v:[{id:'esc',n:'DongFeng Rich ESC',p:21000000,dt:'Jun 2026',sp:{tipo:'Pick-up'}}]},
-{id:'higer',b:'Higer',n:'Autocarros Higer',c:'pes',img:'i/higer.jpg',v:[
+{id:'higer',b:'Higer',n:'Autocarros Higer',c:'pes',ty:'HIGER',v:[
  {id:'higer',n:'KLQ6129G',l:'KLQ6129G',p:95000000,dt:'Fev 2026',sp:{tipo:'Autocarro'}},
  {id:'v12',n:'V12 Pro',l:'V12 Pro',p:0,dt:'Ago 2026',sp:{tipo:'Autocarro',dis:'Disponível'}}]},
 {id:'howo',b:'Howo',n:'Howo tractor 6x4',c:'pes',ty:'HOWO',v:[{id:'howo',n:'Howo tractor 6x4',p:55000000,dt:'Fev 2026',sp:{tipo:'Camião tractor',mo:'10,5 L turbo · 6 cilindros',vm:110,tr:'6x4',lu:'2 + cama',dep:'600 + 400'}}]}
@@ -441,14 +455,13 @@ const chips=s=>{const o=[];if(s.en)o.push(s.en);if(s.mo)o.push(s.mo);if(s.cv)o.p
 const price=v=>v.p?`<span class="pr">${kz(v.p)}</span>${v.o?`<s>antes ${kz(v.o)}</s>`:''}<small>preço publicado em ${v.dt}</small>`:`<span class="pr" style="font-size:18px">Preço ${T}</span><small>publicado em ${v.dt}</small>`;
 const sel=new Set();
 function card(f){const v0=f.v[0];
- const im=f.img?`<img src="${v0.img||f.img}" alt="${f.n}" loading="lazy">`:`<div class="ty"><b>${f.ty}</b><span>${f.b}</span></div>`;
+ const im=f.img?`<img src="${f.img}" width="640" height="480" alt="${f.n} no stand da Novo CS" loading="lazy" decoding="async">`:`<div class="ty"><b>${f.ty}</b><span>${f.b}</span></div>`;
  return `<article class="car rv" data-c="${f.c}" data-f="${f.id}"><div class="im">${im}${f.bdg?`<span class="bdg">${f.bdg}</span>`:''}</div><div class="bd"><div class="br2">${f.b}</div><h3>${f.n}</h3>${f.v.length>1?`<div class="vars">${f.v.map((v,i)=>`<button type="button" data-v="${v.id}" class="${i?'':'on'}">${v.l}</button>`).join('')}</div>`:''}<div class="sp">${chips(v0.sp)}</div><div class="pp"><div class="ppv">${price(v0)}</div><button class="btn b1 qb" data-want="${v0.id}">Quero este</button></div><label class="cmpk"><input type="checkbox" data-cmp="${v0.id}"> Comparar</label></div></article>`}
 $('#cat').innerHTML=F.map(card).join('');
 $('#cat').addEventListener('click',e=>{const b=e.target.closest('.vars button');if(!b)return;const c=b.closest('.car'),v=V[b.dataset.v];
  c.querySelectorAll('.vars button').forEach(x=>x.classList.toggle('on',x===b));c.querySelector('.sp').innerHTML=chips(v.sp);c.querySelector('.ppv').innerHTML=price(v);c.querySelector('[data-want]').dataset.want=v.id;
  const ck=c.querySelector('[data-cmp]');const was=ck.checked;if(was)sel.delete(ck.dataset.cmp);ck.dataset.cmp=v.id;if(was)sel.add(v.id);
- if(v.img){const im=c.querySelector('.im img');im.style.opacity=.2;setTimeout(()=>{im.src=v.img;im.onload=()=>im.style.opacity=1},150)}updBar()});
-$$('.car .im img').forEach(i=>i.style.transition='opacity .3s, transform .8s cubic-bezier(.2,.7,.2,1)');
+ updBar()});
 function filt(f){$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.f===f));$$('.car').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.c!==f))}
 $('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)filt(t.dataset.f)});
 $$('.br').forEach(b=>b.addEventListener('click',()=>{filt(b.dataset.go);$('#viaturas').scrollIntoView()}));
@@ -480,11 +493,9 @@ $('#fm').addEventListener('submit',e=>{e.preventDefault();const v=V[$('#fv').val
  window.open(waLink(t),'_blank','noopener')});
 $$('.wa').forEach(a=>{a.href=waLink('Olá Novo CS! Vi o vosso website e gostava de mais informações.');a.target='_blank';a.rel='noopener'});
 // faq
-const FAQ=[['Onde fica o stand?','Na Via Expressa, Avenida Fidel Castro Ruiz, no Kikuxi, a 200 metros da Refriango. De Outubro a Janeiro também está no Shopping MDC.'],['Quanto custa o MG ZS?','Na promoção de Natal, 13.980.000 Kz (antes 15.800.000 Kz). Confirme a disponibilidade e as cores pelo WhatsApp.'],['Que versões do Z9 existem?','A Novo CS publicou o Z9 Plug-in Híbrido Intermédio (34.000.000 Kz no Natal), o Plug-in Híbrido Full (42.000.000 Kz), o Full (40.000.000 Kz), o Power Performance (38.000.000 Kz) e o Diesel Básico. Use o comparador para ver as fichas lado a lado.'],['Aceitam retoma?','A Novo CS anuncia a substituição de carro usado MG. Para outras marcas e para a avaliação do seu carro, as condições estão a confirmar.'],['Fazem financiamento?','A confirmar. Escolha "Financiamento" no formulário e a equipa responde com as opções.'],['Vendem autocarros e camiões?','Sim: autocarros Higer (KLQ6129G e V12 Pro) e camiões Howo, Shacman e Sinotruk. Peça uma proposta de frota.']];
+const FAQ=[['Onde fica o stand?','Na Via Expressa, Avenida Fidel Castro Ruiz, no Kikuxi, a 200 metros da Refriango. De Outubro a Janeiro também está no Shopping MDC.'],['Quanto custa o MG ZS?','Na promoção publicada em Dezembro de 2026, 13.980.000 Kz (antes 15.800.000 Kz). Confirme a disponibilidade, as cores e a validade pelo WhatsApp.'],['Que versões do Z9 existem?','A Novo CS publicou o Z9 Plug-in Híbrido Intermédio (34.000.000 Kz em promoção em Dezembro), o Plug-in Híbrido Full (42.000.000 Kz), o Full (40.000.000 Kz), o Power Performance (38.000.000 Kz) e o Diesel Básico. Use o comparador para ver as fichas lado a lado.'],['Aceitam retoma?','A Novo CS anuncia a substituição de carro usado MG. Para outras marcas e para a avaliação do seu carro, as condições estão a confirmar.'],['Fazem financiamento?','A confirmar. Escolha "Financiamento" no formulário e a equipa responde com as opções.'],['Vendem autocarros e camiões?','Sim: autocarros Higer (KLQ6129G e V12 Pro) e camiões Howo, Shacman e Sinotruk. Peça uma proposta de frota.']];
 $('#faqs').innerHTML=FAQ.map(q=>`<div class="q"><button type="button">${q[0]}<span>+</span></button><div class="a"><p>${q[1]}</p></div></div>`).join('');
 $('#faqs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.parentNode,a=q.querySelector('.a'),on=!q.classList.contains('on');$$('.q').forEach(x=>{x.classList.remove('on');x.querySelector('.a').style.maxHeight=0});if(on){q.classList.add('on');a.style.maxHeight=a.scrollHeight+'px'}});
-// countdown
-function cd(){const n=new Date(),e=new Date(n.getFullYear()+1,0,1),s=Math.max(0,(e-n)/1e3);const D=Math.floor(s/86400),H=Math.floor(s%86400/3600),M=Math.floor(s%3600/60);$('#cd').innerHTML=[[D,'dias'],[H,'horas'],[M,'min']].map(x=>`<div><b>${String(x[0]).padStart(2,'0')}</b><span>${x[1]}</span></div>`).join('')}cd();setInterval(cd,30000);
 // header, menu, lightbox, reveal
 const hd=$('#hd');addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>20),{passive:true});
 const mm=$('#mm'),bu=$('#burger');bu.onclick=()=>{const o=mm.classList.toggle('on');bu.setAttribute('aria-expanded',o)};mm.addEventListener('click',e=>{if(e.target.tagName==='A')mm.classList.remove('on')});
